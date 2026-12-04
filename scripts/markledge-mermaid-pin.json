@@ -1,0 +1,11 @@
+{
+  "markledgeCommit": "a92f20d28d6f34755e580b9e5ebc8fe9ccf59a68",
+  "mermaidVersion": "12.4.1",
+  "sha256": {
+    "projection.js": "df948452c418da4d30b08a63912be82de8aba9ed8caef9c9eaa58d0e9db4400f",
+    "frame.html": "1accc0926f4ab47e01683d0c9b17f1fba45255253e84ada6940a7ee2084bc145",
+    "render.js": "1654058284543bc116750bce86682c28619f4695250238ab48a2781b8f0c1b83",
+    "mermaid.min.js": "9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820",
+    "LICENSE": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80"
+  }
+}

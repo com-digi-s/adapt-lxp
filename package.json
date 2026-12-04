@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "build:multi": "node scripts/build-multi.mjs",
+    "stage:mermaid": "node scripts/stage-mermaid.mjs",
     "build": "babel src --out-dir dist --source-maps --watch"
   },
   "repository": {

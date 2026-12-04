@@ -96,6 +96,22 @@ watch command; it is not the new runtime build. Exporters must validate the
 capability values **and** all declared implementation hashes before freezing a
 wrapper. Do not add the marker to an old, unimplemented wrapper.
 
+For an offline Mermaid-enabled wrapper, build this repository and stage the
+reviewed Markledge renderer as a separate release directory:
+
+```sh
+npm run build:multi
+npm run stage:mermaid -- /path/to/built-markledge /path/to/new-wrapper
+```
+
+Use the Markledge commit in `scripts/markledge-mermaid-pin.json`, with its
+`tools/stage-mermaid-preview.mjs` run against the pinned Mermaid npm archive.
+The staging step verifies the projection, sandbox, renderer, engine and license,
+then re-hashes the staged LXP implementation. The ordinary `dist` remains
+unchanged and shows the authored source. In the staged wrapper, Mermaid renders
+only in opt-in learning pages using the Adapt reading layout. No renderer is
+loaded from the network and no course source is changed.
+
 `Adapt LXP` is an application template designed to integrate SCORM 1.2-based courses, that were developed using the [Adapt Framework](https://github.com/adaptlearning/adapt_framework), into a feature-rich Learning Experience Platform (LXP). The platform facilitates the encapsulation of Sharable Content Objects (SCOs) and augments them with LXP features.
 
 ### Use Cases and Demos
