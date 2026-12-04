@@ -7,6 +7,7 @@ import { spoorCourseProgress } from './courseProgress.js';
 import { renderDashboard, renderCourseOverview, courseProgressValue } from './multiDashboard.js';
 import { renderResult, downloadResultPDF } from './multiReport.js';
 import { searchGlossary } from './multiGlossary.js';
+import { installCourseTableStyles } from './coursePresentation.js';
 
 function node(tag, text, attributes = {}) {
     const element = document.createElement(tag);
@@ -463,6 +464,7 @@ export class MultiFrameworkApp {
         const childWindow = frame.contentWindow;
         this.contexts.set(childWindow, context);
         try {
+            if (context.role === 'learning') installCourseTableStyles(childWindow);
             this.bindLearningLinks(childWindow, context);
             childWindow.addEventListener('hashchange', () => { this.captureLocation(context, childWindow); this.save(); });
             childWindow.addEventListener('beforeunload', () => { const controller = this.controllers.get(context.launchId); if (controller && controller.save) controller.save(); this.captureLocation(context, childWindow); this.save(); });
@@ -509,6 +511,7 @@ export class MultiFrameworkApp {
         const context = this.contexts.get(childWindow);
         if (!context) throw new Error('Adapt-Kindfenster besitzt keinen unveränderlichen Startkontext.');
         if (this.closed || this.activeContext !== context || this.SCO_FRAME?.contentWindow !== childWindow || this.SCO_FRAME?.isConnected === false) return null;
+        if (context.role === 'learning') installCourseTableStyles(childWindow);
         if (Adapt.__multiLXPController) return Adapt.__multiLXPController;
         const record = scoRecord(this, context);
         const facade = { DATA: { 'cmi.suspend_data': { adaptData: {}, customData: { nativeAdapt: record.native ? { [context.scoId]: clone(record.native) } : {} } } }, SCORM_API: {} };

@@ -5,12 +5,13 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 const root = fileURLToPath(new URL('..', import.meta.url));
-const modules = ['multiContract', 'multiState', 'multiBridge', 'multiAssessment', 'multiDashboard', 'multiFramework', 'multiReport', 'multiGlossary', 'corePersistence', 'courseProgress'];
+const modules = ['multiContract', 'multiState', 'multiBridge', 'multiAssessment', 'multiDashboard', 'multiFramework', 'multiReport', 'multiGlossary', 'corePersistence', 'courseProgress', 'coursePresentation'];
 await mkdir(path.join(root, 'dist/js'), { recursive: true });
 await mkdir(path.join(root, 'dist/css'), { recursive: true });
 for (const name of modules) await copyFile(path.join(root, `js/${name}.js`), path.join(root, `dist/js/${name}.js`));
 await copyFile(path.join(root, 'css/multi-framework.css'), path.join(root, 'dist/css/multi-framework.css'));
-const files = [...modules.map(name => `js/${name}.js`), 'index.html', 'css/multi-framework.css', 'views/dashboard/css/bootstrap.min.css', 'views/dashboard/css/font-awesome.css', 'views/dashboard/css/dashboard.css'].sort();
+await copyFile(path.join(root, 'css/course-tables.css'), path.join(root, 'dist/css/course-tables.css'));
+const files = [...modules.map(name => `js/${name}.js`), 'index.html', 'css/multi-framework.css', 'css/course-tables.css', 'views/dashboard/css/bootstrap.min.css', 'views/dashboard/css/font-awesome.css', 'views/dashboard/css/dashboard.css'].sort();
 const implementationFiles = {};
 for (const file of files) implementationFiles[file] = createHash('sha256').update(await readFile(path.join(root, 'dist', file))).digest('hex');
 const capability = { capability: 'multi-framework', version: 1, packageContract: 'adapt-lxp-multi-framework@1', persistenceContract: 1, launchContext: 'explicit-sco-id', learningLinks: 1, presentationCompatibility: 1, implementationFiles,
