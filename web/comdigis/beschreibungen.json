@@ -1,0 +1,286 @@
+{
+  "sco-dd70dd47353140d58617410733d42aa3": {
+    "title": "Browsen, Suchen und Filtern von Informationen",
+    "description": "Sie grenzen Ihre Suche im Netz ein, unterscheiden Anzeigen von anderen Treffern und erfahren, welche Spuren Sie dabei hinterlassen.",
+    "pages": {
+      "6ae22a899986b02e23cb95ab": {
+        "title": "Analoges und Digitales Internet",
+        "description": "Was hat die Cloud mit dem Meeresboden zu tun? Auf einer Weltkarte der Unterseekabel erkunden Sie, wie Daten die Ozeane überqueren."
+      },
+      "6ae22a899986b078f1cb95ad": {
+        "title": "Struktur des Netzes und Anonymität im Netz",
+        "description": "Warum findet eine Suchmaschine nicht alle Webseiten? Sie vergleichen das Deep Web mit dem Darknet und lernen die Funktion des Tor-Browsers kennen."
+      },
+      "6ae22a899986b0395fcb95af": {
+        "title": "Datenpolitik und Open Data",
+        "description": "An Kennzahlen zur Digitalisierung der EU-Länder entwickeln Sie eigene Forschungsfragen und erkunden, wo Sie offene Daten finden."
+      },
+      "6ae22a899986b053facb95b1": {
+        "title": "Suchen in strukturierten Daten und Big Data",
+        "description": "Mit Suchoperatoren grenzen Sie Treffer auf eine Website oder einen Zeitraum ein. Bei großen Datenmengen unterscheiden Sie Zusammenhänge von Ursachen."
+      },
+      "6ae22a899986b07490cb95b3": {
+        "title": "Browser und deren Funktionen",
+        "description": "Wie wird aus Quelltext eine lesbare Webseite? Sie erfahren auch, wie Websites Sie anhand von Cookies und Browsereinstellungen wiedererkennen."
+      },
+      "6ae22a899986b01d77cb95b5": {
+        "title": "Welche Daten geben wir preis und wofür?",
+        "description": "Was verraten Ihre Likes über Sie? Sie erfahren, wie daraus Werbeprofile entstehen, und wägen ab, welche Daten Sie dafür preisgeben möchten."
+      },
+      "6ae22a899986b05881cb95b7": {
+        "title": "Suchmaschinen und Suchstrategien",
+        "description": "Warum steht ein Treffer ganz oben? Sie erfahren, wie Suchmaschinen Seiten sortieren, und unterscheiden Anzeigen von unbezahlten Treffern."
+      }
+    }
+  },
+  "sco-42d3a9c5455c49f58f69cf594f8941b7": {
+    "title": "Bewerten von Digitalen Inhalten",
+    "description": "Sie prüfen Meldungen auf ihren Wahrheitsgehalt und erkennen, wie Algorithmen die Nachrichtenauswahl und andere Entscheidungen prägen.",
+    "pages": {
+      "6ae230259986b01427cb981d": {
+        "title": "Fake News",
+        "description": "Irrtum oder gezielte Täuschung? Sie gehen den Motiven hinter Falschmeldungen nach und lernen, wie Sie eine Behauptung vor dem Teilen prüfen."
+      },
+      "6ae230259986b0242acb981f": {
+        "title": "Seriöse und Unseriöse Quellen im Internet",
+        "description": "Wer schreibt hier, wie aktuell ist der Beitrag und wo sind die Belege? Diese Fragen helfen Ihnen, die Glaubwürdigkeit einer Quelle einzuschätzen."
+      },
+      "6ae230259986b0b125cb9823": {
+        "title": "Vorurteile in der künstlichen Intelligenz",
+        "description": "Am Beispiel der Personalauswahl sehen Sie, wie Vorurteile in Trainingsdaten dazu führen können, dass eine KI Bewerbungen unfair bewertet."
+      },
+      "6ae230259986b05186cb9821": {
+        "title": "Social Media als Informationsinstrument",
+        "description": "Viele Likes können eine Meldung glaubwürdig erscheinen lassen. Sie untersuchen, wie die Reaktionen anderer Ihr Urteil über Nachrichten prägen."
+      }
+    }
+  },
+  "sco-b46364aa91704ff694bdad0b0113c823": {
+    "title": "Verwalten von Daten und digitalen Informationen",
+    "description": "Sie wählen passende Dateiformate, organisieren Ihre Ablage und beurteilen, wie Sie Daten anderer Menschen nutzen sollten.",
+    "pages": {
+      "6ae22f939986b00af4cb9743": {
+        "title": "Strukturieren, Benennen, Speichern",
+        "description": "Mit klaren Dateinamen und Ordnern finden Sie die aktuelle Fassung wieder. Sie lernen, wo Sie Sicherungskopien aufbewahren sollten."
+      },
+      "6ae22f939986b006f9cb9745": {
+        "title": "Datenethik und verantwortungsvoller Umgang mit Daten",
+        "description": "Welche Daten lassen Rückschlüsse auf Personen zu? Mit Leitfragen prüfen Sie, wer von der Auswertung profitiert und wem sie schaden kann."
+      },
+      "6ae22f939986b0b190cb9747": {
+        "title": "Daten, Dateien und deren Verarbeitung",
+        "description": "Was unterscheidet Daten von Dateien? Am Beispiel von JPEG und TIFF vergleichen Sie, wie sich das Format auf ein gespeichertes Bild auswirkt."
+      }
+    }
+  },
+  "sco-273ff6be6c834267b3b95f71d32d0035": {
+    "title": "Interaktion im virtuellen Raum",
+    "description": "Sie wählen zwischen E-Mail, Chat und Videokonferenz und schätzen ein, wie virtuelle Treffen den persönlichen Kontakt verändern.",
+    "pages": {
+      "6ae230699986b0d3a4cb991c": {
+        "title": "Einführung in \"die Interaktion im virtuellen Raum\"",
+        "description": "Was ändert sich, wenn ein Teil der Gruppe online teilnimmt? Sie vergleichen Gespräche vor Ort mit virtuellen und hybriden Treffen."
+      },
+      "6ae230699986b03c1ccb991e": {
+        "title": "Anwendungsfelder der digitalen Kommunikation",
+        "description": "Wann reicht eine kurze Nachricht im Gruppenchat? Sie vergleichen Anlässe für E-Mails und Chats und lernen Umgangsformen für Videokonferenzen kennen."
+      },
+      "6ae230699986b02219cb9920": {
+        "title": "Die Bewertung und Reflexion von virtueller Interaktion",
+        "description": "Virtuelle Welten können Barrieren abbauen, aber auch Einsamkeit verstärken. Sie wägen ab, wie der Austausch im Metaverse soziale Kontakte verändert."
+      }
+    }
+  },
+  "sco-4e959adba23e454087d8bc7777214c86": {
+    "title": "Zusammenarbeiten im virtuellen Raum",
+    "description": "Wie stimmen Sie sich im Team ab, wenn alle an verschiedenen Orten und zu unterschiedlichen Zeiten arbeiten?",
+    "pages": {
+      "6ae230769986b0405acb99de": {
+        "title": "Einführung in die digitale Zusammenarbeit",
+        "description": "Wann braucht das Team ein Gespräch, wann reicht eine Nachricht? Sie erfahren, wie klare Absprachen Missverständnissen vorbeugen."
+      },
+      "6ae230769986b0e061cb99e0": {
+        "title": "Herausforderungen und Chancen der digitalen Zusammenarbeit",
+        "description": "Wie wächst Vertrauen, wenn spontane Gespräche im Büro fehlen? Sie überlegen, was Sie für eine gute Zusammenarbeit auf Distanz brauchen."
+      },
+      "6ae230769986b00c43cb99e2": {
+        "title": "Praktische Anwendung der digitalen Zusammenarbeit",
+        "description": "Sie vergleichen Werkzeuge für die gemeinsame Arbeit an Dokumenten und erfahren, wie Sie auch bei hybriden Treffen alle einbeziehen."
+      }
+    }
+  },
+  "sco-cfd14764604d44d2b5304ac29cd4de57": {
+    "title": "Digitale Identität und Auftreten",
+    "description": "Was verrät das Netz über Sie? Finden Sie heraus, wie Sie Ihren öffentlichen Auftritt gestalten und private Angaben schützen.",
+    "pages": {
+      "6ae230829986b0d5b3cb9a90": {
+        "title": "Einführung in die (digitale) Identität",
+        "description": "Welche Spuren hinterlassen Sie im Netz, ohne selbst etwas zu posten? Sie unterscheiden fremde Beiträge von unbemerkt gesammelten Daten."
+      },
+      "6ae230829986b0b56bcb9a92": {
+        "title": "Digitale Identität gestalten: Anwendungsbeispiele und Vorgehensweisen",
+        "description": "Suchen Sie nach Ihrem Namen im Netz. Welche Angaben können Sie selbst verbergen? Wo können Sie eine Löschung beantragen?"
+      }
+    }
+  },
+  "sco-c0da6fd84e7843f59c12ccb0f3f2b5da": {
+    "title": "Digitale Inhalte",
+    "description": "Sie wählen passende Medien für Ihr Publikum und gestalten Vorträge so, dass die wichtigsten Aussagen im Gedächtnis bleiben.",
+    "pages": {
+      "6ae230909986b07aa7cb9b2d": {
+        "title": "Digitale Inhalte und Aufmerksamkeit",
+        "description": "Podcast, Erklärvideo oder Infografik? Sie vergleichen, wie die Formate Aufmerksamkeit wecken und das Lernen unterstützen."
+      },
+      "6ae230909986b056c5cb9b2f": {
+        "title": "Digitale Inhalte im Wandel der Zeit",
+        "description": "Vom Buchdruck bis zur KI verfolgen Sie, wie sich die Arbeit an Texten verändert hat und welche Berufe dabei entstanden sind."
+      },
+      "6ae230909986b09d37cb9b31": {
+        "title": "Erstellen und Präsentieren von digitalen Inhalten",
+        "description": "Sie erfahren, wann ein Diagramm mehr sagt als eine Textfolie und wie Sie Ihr Publikum mit einer Live-Umfrage beteiligen."
+      },
+      "6ae230909986b0b917cb9b33": {
+        "title": "Fachvorträge und wissenschaftliche Vorträge vorbereiten",
+        "description": "Sie erproben KI für die Folien eines Fachvortrags und prüfen, welche Details in einem Diagramm von den Ergebnissen ablenken."
+      }
+    }
+  },
+  "sco-9fea6ebbfeb144bb80a092952805027b": {
+    "title": "Lizenzen, Urheberrechte und freie Inhalte",
+    "description": "Ein Foto für die Präsentation, Musik für ein Video: Wie finden Sie heraus, unter welchen Bedingungen Sie beides nutzen dürfen?",
+    "pages": {
+      "6ae2309f9986b02503cb9c3f": {
+        "title": "Umgang mit Urheberrecht und digitalem Fortschritt",
+        "description": "Wem gehört ein Text, an dem eine KI mitgeschrieben hat? An Beispielen aus Kunst und Wissenschaft beurteilen Sie die Rolle menschlicher Beiträge."
+      },
+      "6ae2309f9986b02a06cb9c41": {
+        "title": "Digitales Urheberrecht und Lizenzen",
+        "description": "An Streitfällen um Musik und Memes sehen Sie, welche Rechte Kreative an ihren Werken haben und wie sie anderen die Nutzung erlauben."
+      },
+      "6ae2309f9986b00cdccb9c43": {
+        "title": "Digitales Urheberrecht - Nutzung und Verbreitung von Inhalten",
+        "description": "Sie erfahren, wo Sie Lizenzangaben zu einem Foto finden und wie Sie die Bedingungen einer Creative-Commons-Lizenz lesen."
+      }
+    }
+  },
+  "sco-dd80973d974d4a38a9c2006a1301941c": {
+    "title": "Grundlagen des Programmierens",
+    "description": "Sie erfahren, wie aus einer Idee ein Programm wird und wie Sie einem Entwicklungsteam erklären, was die Software leisten soll.",
+    "pages": {
+      "6ae230af9986b00b8ccb9d06": {
+        "title": "Einblicke in die Welt des Programmierens",
+        "description": "Wie wird aus einem Problem eine Folge eindeutiger Anweisungen? Sie lernen, Aufgaben zu zerlegen und wiederkehrende Muster zu erkennen."
+      },
+      "6ae230af9986b036f7cb9d08": {
+        "title": "Methoden des Softwaremanagements",
+        "description": "Was soll eine Lernplattform für Sie leisten? Mit einer User Story beschreiben Sie die gewünschte Funktion und ihren Nutzen."
+      },
+      "6ae230af9986b0d847cb9d0a": {
+        "title": "Die Zukunft des Programmierens",
+        "description": "Sie erkunden, wie KI das Programmieren verändert und warum ethische Fragen schon beim Entwurf von Software eine Rolle spielen."
+      }
+    }
+  },
+  "sco-405f4a5162a849a7b0a02c79dac0d972": {
+    "title": "Datenschutz & Datensicherheit",
+    "description": "Sie erfahren, wann Sie personenbezogene Daten verarbeiten dürfen und wie Sie Dateien und Nachrichten vor fremdem Zugriff schützen.",
+    "pages": {
+      "6ae230bc9986b0a95acb9dce": {
+        "title": "Datenschutz Einführung Teil 1",
+        "description": "Was verraten Kartenzahlungen und Standortdaten über Sie? Sie erfahren, wie aus einzelnen Spuren ein persönliches Profil entsteht."
+      },
+      "6ae230bc9986b06900cb9dd0": {
+        "title": "Datenschutz in der Praxis Teil 1",
+        "description": "Reicht es, Namen durch Nummern zu ersetzen? An Forschungsdaten erkennen Sie den Unterschied zwischen anonymen und pseudonymisierten Angaben."
+      },
+      "6ae230bc9986b03f20cb9dd2": {
+        "title": "Datenschutz Einführung Teil 2",
+        "description": "Sie lernen, welche Rechte Ihnen die DSGVO gibt und wie technische und organisatorische Maßnahmen personenbezogene Daten schützen."
+      },
+      "6ae230bc9986b0274bcb9dd4": {
+        "title": "Datenschutz in der Praxis Teil 2",
+        "description": "Wer kann Ihre Nachrichten mitlesen? Sie vergleichen Transportverschlüsselung und Ende-zu-Ende-Verschlüsselung bei E-Mails und Messengern."
+      }
+    }
+  },
+  "sco-6a269061adfc4d1281dbcb2c449fd457": {
+    "title": "Gesundheit und Wohlbefinden",
+    "description": "Was kostet Sie im digitalen Alltag Zeit und Kraft? Sie lernen, Prioritäten zu setzen und bewusste Pausen einzuplanen.",
+    "pages": {
+      "6ae230cc9986b006a6cb9ed2": {
+        "title": "Agiles Arbeits- und Zeitmanagement",
+        "description": "Mit der Eisenhower-Matrix unterscheiden Sie wichtige von dringenden Aufgaben. Ein Kanban-Board zeigt, was noch offen ist."
+      },
+      "6ae230cc9986b04286cb9ed4": {
+        "title": "Digitale Gesellschaft und ihre Auswirkungen die (psychische) Gesundheit",
+        "description": "Warum scrollen wir durch schlechte Nachrichten, obwohl uns das belastet? Sie lernen, wie Apps Aufmerksamkeit binden und was Sie dagegen tun können."
+      },
+      "6ae230cc9986b0896acb9ed6": {
+        "title": "Anforderungen der Digitalisierung an Gesellschaft und Individuum",
+        "description": "Wenn Technik Ihnen Aufgaben abnimmt, kann das Zeit sparen. Welche Fähigkeiten üben Sie dadurch seltener?"
+      },
+      "6ae230cc9986b0ef88cb9ed8": {
+        "title": "Resilienz",
+        "description": "Eine Atemübung vor dem Vortrag oder eine Auszeit vom Smartphone: Sie lernen verschiedene Wege kennen, mit Stress umzugehen."
+      }
+    }
+  },
+  "sco-bd07101b47b94656bbed9fe39229f183": {
+    "title": "Umwelt und Digitalität",
+    "description": "Sie erfahren, was die Herstellung von Smartphones für Mensch und Umwelt bedeutet und wie Sie Geräte länger nutzen können.",
+    "pages": {
+      "6ae230dd9986b02f95cba036": {
+        "title": "Auswirkungen der Digitalität auf die Umwelt und Gesellschaft",
+        "description": "Am Beispiel des Smartphones verfolgen Sie den Weg von der Mine bis zur Fabrik und lernen die Arbeitsbedingungen beim Rohstoffabbau kennen."
+      },
+      "6ae230dd9986b02787cba038": {
+        "title": "Umweltbewusst mit IKT umgehen",
+        "description": "Reparieren oder entsorgen? Sie erfahren, worauf es schon beim Kauf ankommt, wo Sie Hilfe bei der Reparatur finden und wohin Altgeräte gehören."
+      },
+      "6ae230dd9986b01de2cba03a": {
+        "title": "Digitalisierung und Nachhaltigkeit",
+        "description": "Warum kann der Stromverbrauch trotz sparsamer LED-Lampen steigen? Am Rebound-Effekt zeigt sich, wie längere Nutzung die Einsparung aufheben kann."
+      }
+    }
+  },
+  "sco-083a4aa9e24140e6b7a1551a9ebd7330": {
+    "title": "Reflektierter Umgang mit neuen Technologien am Beispiel von KI",
+    "description": "Sie erfahren, wie KI aus Daten lernt, wo sie im Studium hilft und warum es sich lohnt, ihre Antworten zu hinterfragen.",
+    "pages": {
+      "6ae230ec9986b07bbccba143": {
+        "title": "Einführung in die künstliche Intelligenz KI",
+        "description": "Beim Sortieren von Bildern kann ein Computer vorgegebene Kategorien nutzen oder selbst Muster finden. Sie vergleichen beide Lernverfahren."
+      },
+      "6ae230ec9986b00409cba145": {
+        "title": "Künstliche Intelligenz KI selber nutzen",
+        "description": "Sie lernen, klare Prompts für Aufgaben im Studium zu formulieren und einzuschätzen, wie einseitige Trainingsdaten die Ergebnisse verzerren können."
+      },
+      "6ae230ec9986b04491cba147": {
+        "title": "KI und die Gesellschaft",
+        "description": "Wie kann KI Menschen benachteiligen? Sie erfahren, wie Menschen automatisierte Entscheidungen nachvollziehen und Fehler korrigieren können."
+      },
+      "6ae230ec9986b022a5cba149": {
+        "title": "KI - wohin geht die Reise?",
+        "description": "Wie hilft KI bei der Entwicklung von Batterien? Sie wägen den Nutzen für den Klimaschutz gegen den Energiebedarf der KI ab."
+      }
+    }
+  },
+  "sco-d001e9687fdc4a98b26de5bea65508f0": {
+    "title": "Weiterlernen",
+    "description": "Sie erkennen eigene Wissenslücken, prüfen die Qualität von Onlinekursen und probieren aus, wie sich mit Spielen lernen lässt.",
+    "pages": {
+      "6ae230fc9986b05a7dcba25b": {
+        "title": "Lebenslanges Lernen - eine Einführung",
+        "description": "Wer bestimmt, was zum Grundwissen eines Fachs gehört? Sie erfahren, welche Perspektiven in einem festen Wissenskanon fehlen können."
+      },
+      "6ae230fc9986b0d395cba25d": {
+        "title": "Wissenslücken erkennen und schließen",
+        "description": "Ein Tutorial oder ein ganzer Onlinekurs? Sie grenzen Ihre Wissenslücke ein und prüfen mit einer Checkliste, wie verlässlich eine Quelle ist."
+      },
+      "6ae230fc9986b0e448cba25f": {
+        "title": "Spielend Lernen: Minetest",
+        "description": "Sie erkunden die virtuellen Räume von Minetest und überlegen, welche Lerninhalte sich für eine Spielwelt eignen."
+      }
+    }
+  }
+}

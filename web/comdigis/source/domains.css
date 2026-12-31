@@ -1,0 +1,25 @@
+/* Markledge course banners. Shared by the navigation and the Adapt document. */
+[data-learning-domain="Verstehen"] {
+  --domain-paper: #e6f0fa;
+  --domain-ink: #18324a;
+  --domain-accent: #4d79a8;
+}
+[data-learning-domain="Anwenden"] {
+  --domain-paper: #edf5df;
+  --domain-ink: #24351f;
+  --domain-accent: #6d8f38;
+}
+[data-learning-domain="Bewerten"] {
+  --domain-paper: #f2e7f5;
+  --domain-ink: #3b283f;
+  --domain-accent: #9a6aa4;
+}
+[data-learning-domain] {
+  background-color: var(--domain-paper);
+  color: var(--domain-ink);
+  box-shadow: inset .15rem 0 var(--domain-accent);
+  border-radius: .35rem;
+}
+@media (forced-colors: active) {
+  [data-learning-domain] { box-shadow: none; outline: 1px solid CanvasText; }
+}

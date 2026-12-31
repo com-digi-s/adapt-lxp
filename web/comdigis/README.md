@@ -1,0 +1,68 @@
+# ComDigiS* · Webansicht für DigComp und AILit
+
+Das Profil ergänzt zwei vorhandene LXP-Webexporte um eine gemeinsame
+Navigation, Lernbereichswechsel, Suche, Rundgang, Kursmenüs und die
+Fragenavigation der Selbsttests. Der bestehende Player wertet weiterhin
+die Antworten aus, speichert den Lernstand und erstellt die PDF-Berichte.
+Der normale SCORM-Build bleibt davon unabhängig.
+
+## Eingaben und Build
+
+Alle Befehle ab hier in `web/comdigis` ausführen. Für die lokale Vorschau
+eine Kopie der Webexporte unter `live/` bereitstellen: DigComp direkt
+darin, AILit unter `live/ailit/`. Beide benötigen die Laufzeit, Kataloge,
+Tests und Kursmedien. Fehlende Originalbilder und Bibliotheken können aus
+einer gleich aufgebauten Kopie unter `original/` kommen.
+
+Für den Referenzstand wurden Node 22, FFmpeg mit libwebp und Python 3
+verwendet. `MARKLEDGE_ROOT` zeigt auf das Authoring-Projekt mit installierten
+Modulen (acorn, parse5, yaml, esbuild) und der Browser-Testhilfe.
+`MD_KURSE` zeigt auf das lokale Git-Repository mit der in der
+AILit-Paketrevision benannten Version. Der Index liest die Markdown-Quellen
+aus diesem Commit, nicht aus dem Arbeitsverzeichnis. Zusätzlich braucht er
+diese redaktionellen Eingaben unter
+`$MARKLEDGE_ROOT/deliverables/AILit-Grundschulung-Neukonzeption/`:
+
+- `Collect/AILit-Glossar.json`
+- `Archiv/Entwurfsstand-2026-11-28/Map/Glossar-Lernziele.json`
+
+Diese Materialien und die fertigen Kursdaten sind nicht Teil des
+Wrapper-Repositories. Für einen reinen Design-Build reicht ein passender
+bereits erzeugter `search.json`-Index. Nach Kursänderungen neu erzeugen:
+
+```sh
+node build-index.mjs live "$MARKLEDGE_ROOT" search.json "$MD_KURSE"
+node build.mjs live package "$MARKLEDGE_ROOT" original
+python3 -B preview.py
+```
+
+`beschreibungen.json` enthält die zusätzlichen DigComp-Menütexte.
+Bei geänderten Kurskennungen oder Titeln die Zuordnung vor dem Build
+prüfen. Die Vorschau liest zuerst aus `package/`, dann aus `live/` und
+zuletzt aus `original/`. Sie bindet nur an 127.0.0.1 (Port 8799, zum
+Ausweichen `LXP_PREVIEW_PORT` setzen). Der Build veröffentlicht nichts.
+`release.json` nennt die Eingabe- und Ausgabedateien mit Prüfsummen.
+Nur die dort gelisteten Ausgaben gehören zur jeweiligen Version.
+
+## Browserabnahme
+
+In einem zweiten Terminal mit denselben Umgebungsvariablen und
+`MARKLEDGE_CHROMIUM` als optionalem Pfad zu Chromium:
+
+```sh
+node acceptance.mjs
+node cards-check.mjs http://127.0.0.1:8799/ --all
+node slider-complete-local.mjs
+```
+
+Die allgemeine Prüfung öffnet beide Lernbereiche, Kurse, Suchtreffer
+und Selbsttests. Die Kartenprüfung vergleicht die Menüs mit dem Index.
+Nur der lokale Durchlauf der Selbsttests sendet Beispielantworten im
+temporären Browserprofil ab und öffnet die Auswertung und Antwortansicht.
+Er setzt den lokalen Vorschauport voraus. Die weiteren Einzelprüfungen
+verwenden standardmäßig Port 8799. Die Prüfung mit Firefox benötigt
+zusätzlich geckodriver auf 127.0.0.1:45487.
+
+Referenz für diese Fassung: DigComp Revision 24, AILit `729c56b`,
+107 Lerneinheiten und 492 Glossareinträge. Die Browserprüfungen und
+die Bestandsprüfungen des Index beziehen sich auf diese Kursauswahl.

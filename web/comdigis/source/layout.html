@@ -1,0 +1,123 @@
+<button class="skip" data-do="jump">Direkt zu den Modulen</button>
+<header id="top">
+<nav class="bar wrap" aria-label="Hauptnavigation">
+<button data-do="home" class="brand" title="Startseite" aria-label="ComDigiS* – Startseite">
+<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#146d49"/><path d="M7 16 18 7l11 9" fill="none" stroke="#fff" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.4 18.5c4.2 0 7.5 1 9.6 3.2v7.5c-2.6-2.2-5.7-3.1-9.6-3.1Z" fill="#fff"/><path d="M28.6 18.5c-4.2 0-7.5 1-9.6 3.2v7.5c2.6-2.2 5.7-3.1 9.6-3.1Z" fill="#c6efbb"/></svg><span>ComDigiS<b>*</b></span>
+</button>
+<div class="frameSwitcher">
+<button id="changeFrame" class="nbutton" aria-expanded="false" aria-controls="frameworkMenu"><span id="currentName"></span><i data-icon="down"></i></button>
+<div class="fly" id="frameworkMenu" hidden>
+<span class="menuHead">Lernbereich wechseln</span>
+<button data-select-frame="digcomp"><i data-icon="globe"></i><span>Digitale Kompetenzen</span><i data-icon="selected"></i></button>
+<button data-select-frame="ailit"><i data-icon="ai"></i><span>Grundlagen KI-Kompetenz</span><i data-icon="selected"></i></button>
+<button data-do="compare" class="compareNav"><i data-icon="help"></i>Lernbereiche vergleichen</button>
+</div></div>
+<ol id="trail" aria-label="Kurspfad" hidden></ol>
+<div id="siblings" class="fly" role="group" hidden></div>
+<button id="openFinder" class="nbutton" title="Suchen" aria-label="Lerninhalte und Glossar suchen" aria-expanded="false" aria-controls="lookup"><i data-icon="search"></i></button>
+<div class="finder" id="lookup" role="search">
+<div class="field"><i data-icon="search"></i>
+<input type="search" id="quickQuery" aria-label="Lerninhalte und Glossar suchen" placeholder="Lerninhalte und Glossar suchen" autocomplete="off" aria-keyshortcuts="/" role="combobox" aria-controls="matches" aria-expanded="false" aria-autocomplete="list">
+<kbd aria-hidden="true">/</kbd>
+<button id="stopFinder" title="Suche schließen" aria-label="Suche schließen"><i data-icon="close"></i></button></div>
+<div class="fly" id="hits" hidden>
+<div id="searchFilters" role="group" aria-label="Suche eingrenzen">
+<button data-scope="all" aria-pressed="true" aria-controls="matches">Alle</button>
+<button data-scope="terms" aria-pressed="false" aria-controls="matches">Glossar</button>
+<button data-scope="courses" aria-pressed="false" aria-controls="matches">Lerninhalte</button>
+</div>
+<div class="sr" id="resultCount" role="status"></div>
+<div id="matches" role="listbox" aria-label="Suchergebnisse"></div></div>
+</div>
+<div class="nlinks">
+<button class="nbutton nLearn" data-do="progress" title="Mein Lernstand" aria-label="Mein Lernstand"><i data-icon="chart"></i><span>Lernstand</span></button>
+<button class="nbutton nNotes" data-do="notes" title="Meine Notizen" aria-label="Meine Notizen"><i data-icon="note"></i><span>Meine Notizen</span></button>
+<div class="npoints">
+<button class="nbutton nXp" data-do="storage" title="Erfahrungspunkte und Speicherung"><i data-icon="zap"></i><span id="xp"></span><b aria-hidden="true"></b><span class="sr"> – Informationen zur Speicherung</span></button>
+</div>
+<button class="nbutton nHelp" data-do="help" title="Rundgang starten" aria-label="Hilfe: Rundgang starten" aria-haspopup="dialog"><i data-icon="help"></i></button>
+<button class="nbutton" id="more" aria-controls="moreMenu" aria-expanded="false" aria-label="Weitere Funktionen" title="Weitere Funktionen"><i data-icon="dots"></i></button>
+<div class="fly" id="moreMenu" hidden>
+<button class="compactXp" data-do="storage"><i data-icon="zap"></i><span id="mobilePoints"></span></button>
+<button data-do="progress"><i data-icon="chart"></i>Lernstand</button>
+<button data-do="help" aria-haspopup="dialog"><i data-icon="help"></i>Hilfe: Rundgang</button>
+<button data-do="about"><i data-icon="book"></i>Über ComDigiS*</button>
+</div></div>
+</nav></header>
+
+<div id="screen">
+<h1 class="sr">ComDigiS* – Lernübersicht</h1>
+<figure class="wald"><blockquote></blockquote><figcaption></figcaption></figure>
+<main class="wrap">
+<section class="chooser" aria-labelledby="question">
+<div class="purpose"><h2 id="question">Was möchten Sie lernen?</h2>
+<button class="link side" data-do="compare" aria-label="Lernbereiche vergleichen" aria-haspopup="dialog"><i data-icon="help"></i><span><span class="detail">Lernbereiche </span>vergleichen</span></button></div>
+<div class="story" id="areas" role="group" aria-roledescription="Karussell" aria-label="Lernbereiche" aria-describedby="howToBrowse">
+<span class="sr" id="howToBrowse">Mit den Pfeiltasten wechseln Sie den Lernbereich samt Kursen und Tests.</span>
+<div class="spread" id="spread">
+<div class="page" data-area="digcomp" role="group" aria-roledescription="Seite" aria-label="1 von 2">
+<span class="sketch"><img alt="" src="./digital.webp"></span>
+<div class="copy">
+<h3>Digitale Kompetenzen</h3>
+<span class="ref">in Anlehnung an DigComp</span>
+<span class="desc" id="hint-digcomp">Quellen im Netz beurteilen, eigene Daten schützen und online zusammenarbeiten.</span>
+</div></div>
+<div class="page" data-area="ailit" role="group" aria-roledescription="Seite" aria-label="2 von 2" inert>
+<span class="sketch"><img alt="" src="./ki.webp"></span>
+<div class="copy">
+<h3>Grundlagen KI-Kompetenz</h3>
+<span class="ref">in Anlehnung an AILit</span>
+<span class="desc" id="hint-ailit">KI für eine Aufgabe auswählen, Antworten prüfen und verstehen, wie Empfehlungen entstehen.</span>
+</div></div>
+</div>
+<div class="paging">
+<button id="prevArea" class="turn" type="button" aria-controls="spread" aria-label="Vorheriger Lernbereich"><i data-icon="right"></i></button>
+<div class="positions">
+<button data-go-area="digcomp" type="button" aria-controls="spread" aria-label="Digitale Kompetenzen öffnen"></button>
+<button data-go-area="ailit" type="button" aria-controls="spread" aria-label="Grundlagen KI-Kompetenz öffnen"></button>
+</div>
+<button id="nextArea" class="turn" type="button" aria-controls="spread" aria-label="Nächster Lernbereich"><i data-icon="right"></i></button>
+</div>
+<div id="areaSize"></div>
+</div></section>
+<section class="testbar box" id="entry"></section>
+<section class="box" id="modules" tabindex="-1">
+<div class="cap"><h2 id="moduleHeading">Module</h2><button class="info" data-do="aboutModule" aria-label="Informationen zu den Modulen">i</button><button class="link" data-do="expand" id="expand"></button></div>
+<div id="list"></div></section>
+<section class="box" id="paths"></section>
+<div class="graphs"><section class="box"><div class="cap"><h2>Lernpuls</h2><button class="info" data-do="pulse" aria-label="Informationen zum Lernpuls">i</button></div><div class="chart" id="pulse"></div></section>
+<section class="box"><div class="cap"><h2>Lernradar</h2><button class="info" data-do="radar" aria-label="Informationen zum Lernradar">i</button><button class="link" data-do="progress">Lernstand ansehen</button></div><div class="chart" id="radar"></div></section></div>
+<section class="testbar box" id="final"></section>
+</main>
+<footer class="wrap">
+  <div class="partners">
+    <a href="https://infai.org/" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="./infai.png" alt="InfAI"></a>
+    <a href="https://www.wetek.de/" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="./wetek.png" alt="WeTeK Berlin"></a>
+    <a href="https://dtecbw.de/home" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="./dtec.png" alt="dtec.bw"></a>
+  </div>
+  <div class="credits">
+    <p>ComDigiS* ist im Projekt DigiTaKS* entstanden.</p>
+    <p>© 2024 Institut für Angewandte Informatik (InfAI) e. V. &amp; WeTeK Berlin gGmbH.</p>
+    <p>Der Quellcode steht unter der <a href="./LICENSE" target="_blank" rel="noopener">GNU GPL v3</a>, die Lerninhalte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Hinweise zu Fremdmaterial stehen in den Lerneinheiten.</p>
+  </div>
+  <p class="storage-info">Die Lernplattform speichert Lernstand, Testergebnisse und Notizen in diesem Browser.</p>
+</footer>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div id="inner"></div></dialog>
+<dialog id="tour" aria-labelledby="tourTitle" aria-describedby="tourText">
+  <div id="tourSpot" aria-hidden="true"></div>
+  <div id="tourCard">
+    <button class="round" id="tourClose" aria-label="Rundgang schließen" title="Rundgang schließen (Esc)"><i data-icon="close"></i></button>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="eyebrow">Rundgang · <span id="tourCount"></span></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+    </div>
+    <div class="tourActions">
+      <button class="btn secondary" id="tourPrev" aria-keyshortcuts="ArrowLeft"><i data-icon="back"></i>Zurück</button>
+      <button class="btn" id="tourNext" aria-keyshortcuts="ArrowRight" autofocus>Weiter</button>
+    </div>
+  </div>
+</dialog>
+<div id="loadingCourse" hidden aria-hidden="true"></div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>

@@ -1,0 +1,104 @@
+/* Only the native report in the dashboard document. Preserve the reader
+   scale, live status messages and the independent PDF renderer. */
+.mf-dashboard-document .mf-report {
+  --cd-ink: #17232a;
+  --cd-green: #167548;
+  --cd-dark: #0b5633;
+  --cd-line: #dce5df;
+  --cd-sage: #edf6f1;
+  color: #273933;
+  font-family: system-ui, sans-serif;
+}
+.mf-report :is(h1,h2,h3) {
+  color: var(--cd-ink);
+  font-weight: 630;
+  letter-spacing: -.024em;
+  text-wrap: pretty;
+}
+.mf-report .mf-report-heading {
+  border-bottom: 1px solid var(--cd-line);
+  padding-block: .6rem 1rem;
+}
+.mf-report .mf-report-heading h1 {
+  font-weight: 670;
+  letter-spacing: -.03em;
+  margin: .4rem 0;
+}
+.mf-report .mf-report-heading > div { min-width: 0; }
+.mf-report .text-muted { color: #56646b !important; }
+.mf-report .btn {
+  max-width: 100%;
+  padding: .62rem 1.12rem;
+  border-radius: .45rem;
+  font-weight: 550;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.mf-report .btn-success {
+  background-color: var(--cd-green);
+  border-color: var(--cd-green);
+  color: white;
+}
+.mf-report .btn-success:not(:disabled):hover {
+  background-color: var(--cd-dark);
+  border-color: var(--cd-dark);
+}
+.mf-report .btn-outline-secondary {
+  background: white;
+  color: var(--cd-dark);
+  border-color: #8ca398;
+}
+.mf-report .btn-outline-secondary:not(:disabled):hover {
+  background-color: var(--cd-sage);
+  border-color: var(--cd-green);
+  color: var(--cd-dark);
+}
+.mf-report :is(.btn,summary):focus-visible {
+  outline: 3px solid var(--cd-green);
+  outline-offset: 3px;
+}
+.mf-report .mf-report-tile {
+  display: flex;
+  flex-direction: column;
+  border-color: var(--cd-line);
+  border-radius: .8rem;
+  background-color: #f6f8f8;
+}
+.mf-report .mf-report-number {
+  color: #56646b;
+  font-weight: 520;
+}
+.mf-report .mf-report-percentage { margin-top: auto; }
+.mf-report :is(.mf-report-percentage,.lead) {
+  color: var(--cd-green);
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+}
+.mf-report .mf-report-course-details {
+  padding: .75rem 1rem;
+  border: 1px solid var(--cd-line);
+  border-radius: .68rem;
+}
+.mf-report .mf-report-course-details summary {
+  color: var(--cd-dark);
+  font-weight: 570;
+}
+.mf-report .mf-report-course-details summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.mf-report .mf-report-course-details ul { padding-inline-start: 1.2em; }
+.mf-report .mf-report-course-details li + li {
+  margin-top: .5rem;
+  padding-top: .5rem;
+  border-top: 1px solid var(--cd-line);
+}
+.mf-report .mf-report-footer { border-color: var(--cd-line); }
+@media (min-width: 701px) and (max-width: 55rem) {
+  .mf-report .mf-report-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 35rem) {
+  .mf-report .mf-report-heading { flex-direction: column; }
+  .mf-report .mf-report-partners { gap: 1rem; }
+}

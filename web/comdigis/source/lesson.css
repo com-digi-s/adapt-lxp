@@ -1,0 +1,637 @@
+/* Presentation only. Adapt owns sizing, icon fonts and visibility; the host's
+   native-reading.css owns the adjustable reading scale in both course families. */
+#adapt {
+  --lxp-reading-size: 1rem;
+  --cd-heading: #008000;
+  --cd-font: system-ui, sans-serif;
+  --cd-ink: #17232a;
+  --cd-copy: #273933;
+  --cd-green: #167548;
+  --cd-dark: #0b5633;
+  --cd-line: #dce5df;
+  --cd-mist: #f6f8f8;
+  --cd-sage: #edf6f1;
+}
+#adapt body {
+  font-family: var(--cd-font);
+  color: var(--cd-copy);
+}
+#adapt :is(
+  .page__body, .page__instruction, .page__subtitle, .article__body, .article__instruction,
+  .block__body, .block__instruction, .component__body, .component__instruction,
+  .menu-item__body, .menu-item__duration, .boxmenu__body, .boxmenu__instruction,
+  .markledge-course-subtitle, .markledge-section-tab, .markledge-course-answers__open,
+  .accordion-item__body, .narrative__content-body, .notify__body, .notify__instruction,
+  .mcq-item__text, .gmcq-item__text, .matching-item__title, .dropdown__btn, .dropdown-item,
+  .btn-text, .drawer__item-title, .drawer__item-body
+) { font-family: var(--cd-font); }
+
+#adapt :is(
+  .page__title, .article__title, .block__title, .component__title, .menu__title,
+  .menu-item__title, .boxmenu__title, .boxmenu-item__title, .notify__title,
+  .narrative__content-title, .accordion-item__title
+) {
+  font-family: var(--cd-font);
+  font-weight: 530;
+  letter-spacing: -.024em;
+  text-wrap: pretty;
+}
+#adapt :is(.page__title, .menu__title, .boxmenu__title) {
+  font-weight: 580;
+  letter-spacing: -.03em;
+}
+#adapt :is(
+  .page__title, .article__title, .block__title, .component__title,
+  .menu__title, .menu-item__title, .boxmenu__title, .boxmenu-item__title,
+  .narrative__content-title, .notify__title
+) { color: var(--cd-heading); }
+#adapt.lxp-native-reading :is(.page__title,.menu__title,.boxmenu__title) {
+  font-size:clamp(1.5rem,1.25rem + .7vw,1.875rem)!important;
+}
+#adapt.lxp-native-reading :is(.article__title,.notify__title) {
+  font-size:clamp(1.375rem,1.15rem + .65vw,1.6875rem)!important;
+}
+#adapt.lxp-native-reading :is(.block__title,.menu-item__title,.boxmenu-item__title) {
+  font-size:clamp(1.1875rem,1.05rem + .35vw,1.375rem)!important;
+}
+#adapt.lxp-native-reading :is(.component__title,.accordion-item__title,.narrative__content-title) {
+  font-size:clamp(1.0625rem,.975rem + .25vw,1.1875rem)!important;
+}
+#adapt.lxp-native-reading :is(.btn__action,.btn__feedback,.btn__reset,.btn__modelanswer) {
+  font-size:1rem!important;
+}
+#adapt :is(.bg-color.black,.bg-color.transparent-dark,.bg-color.background) :is(.block__title,.component__title) {
+  color: white;
+}
+#adapt :is(
+  .page__body, .page__instruction, .article__body-inner, .block__body-inner,
+  .component__body-inner, .component__instruction-inner, .matching-item__title
+) { color: var(--cd-copy); }
+#adapt :is(.page__subtitle, .markledge-course-subtitle, .menu-item__duration) {
+  color: #56646b;
+  font-weight: 400;
+}
+#adapt :is(
+  .page__body, .article__body, .block__body, .component__body, .component__instruction,
+  .accordion-item__body, .narrative__content-body, .notify__body, .notify__instruction,
+  .markledge-resources__panel
+) a {
+  color: var(--cd-green);
+  font-family: var(--cd-font);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+/* DigComp uses blocks where AILit uses articles. Give the heading of
+   the actual section the same hierarchy without promoting its components. */
+#adapt[data-lxp-framework="digcomp"]:not([data-lxp-assessment]) .page[data-markledge-section-unit="block"] {
+  & .block__title {
+    font-size:clamp(1.375rem,1.15rem + .65vw,1.6875rem) !important;
+    line-height:1.25 !important;
+    margin-block:0 .6em;
+  }
+  & .component__title {line-height:1.25 !important; margin-block-end:.6em}
+  & .component__inner {padding-block-end:clamp(.65rem,2.2dvh,2rem)}
+}
+@media screen and (min-width:47.5em) and (not (pointer:coarse)) {
+  #adapt[data-lxp-framework="digcomp"][data-markledge-course-mode="paged"]:not([data-lxp-assessment]) {
+    & .page[data-markledge-section-unit="block"] .article__inner {
+      box-sizing:border-box;
+      inline-size:min(calc(100% - 8rem),69rem);
+      margin-inline:auto;
+      padding:clamp(.8rem,3.2dvh,3rem) 0;
+    }
+    & .markledge-section-rail {inline-size:2.5rem}
+    & .markledge-section-rail--next {inset-inline-end:1.25rem}
+  }
+}
+/* Traditional assessment tabs and the newer section rail are separate controls.
+   Do not change their measured widths, progress values or scroll behavior. */
+#adapt .nav {
+  background-color: white;
+  border-color: var(--cd-line);
+  box-shadow: 0 2px 6px #19372908;
+}
+#adapt :is(.nav__btn, .markledge-course-parent, .markledge-course-answers__open):not(.is-disabled,.is-locked,:disabled) {
+  color: var(--cd-dark);
+  border-color: var(--cd-line);
+}
+#adapt .nav__btn:not(.pagelevelprogress__nav-btn,.is-disabled,.is-locked,:disabled) {
+  background-color: white;
+}
+#adapt .markledge-section-rail:not(:disabled,.is-disabled) {
+  background-color: var(--cd-mist);
+  color: var(--cd-dark);
+}
+#adapt :is(.markledge-section-tab,.abs__btn-tab-container .btn-text) {
+  color: var(--cd-copy) !important;
+  border-color: var(--cd-line);
+  border-radius: .45rem;
+}
+#adapt :is(.markledge-section-tab[aria-current],.abs__btn-tab-container .btn-text.is-selected) {
+  background-color: var(--cd-sage) !important;
+  color: var(--cd-dark) !important;
+  box-shadow: inset 0 -3px var(--cd-green);
+}
+#adapt .abs__btn-arrow:not(.is-disabled,:disabled) {
+  border-color: var(--cd-line);
+  border-radius: .55rem;
+  color: var(--cd-dark) !important;
+}
+#adapt :is(.nav__btn, .markledge-section-tab, .markledge-section-rail, .markledge-course-parent):not(.is-disabled,.is-locked,:disabled):hover {
+  background-color: #e2f0e7;
+  color: var(--cd-dark);
+}
+#adapt :is(.markledge-section-progress,.nav .pagelevelprogress__indicator-inner,.menu-item__progress .pagelevelprogress__indicator-inner) {
+  background-color: #e8edee !important;
+  border-radius: 1rem;
+}
+#adapt :is(.markledge-section-progress__fill,.pagelevelprogress__indicator-bar) {
+  background-color: #278158;
+  border-radius: 1rem;
+}
+
+/* A short domain label above each actual lesson, never on a test or submenu. */
+#adapt .menu-item__inner .domain-badge {
+  display:block;
+  width:fit-content;
+  margin:0 0 .4rem;
+  padding:.18rem .55rem;
+  border-radius:.35rem;
+  font:600 .85rem/1.35 var(--cd-font);
+  letter-spacing:0;
+}
+#adapt :is(.menu-item__title,.menu__title)[data-learning-domain] {
+  color: var(--domain-ink);
+  background-color: var(--domain-paper);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: .2em .52em;
+}
+/* Adapt otherwise stretches even low-resolution bitmaps across the column.
+   Keep the source link and credit together. Do not resize hot spots, answer
+   options, slide tracks, or deliberately scrollable technical diagrams. */
+#adapt .page :is(
+  .graphic:not(.is-scrollable) .graphic__image,
+  .accordion-item__image-container img,
+  img.narrative__slider-image, .narrative__content-image img,
+  figure.ailit-image > img, .markledge-resources__inner img,
+  .component__body img, .article__body img, .accordion-item__body img
+) {
+  display: block;
+  min-inline-size: 0;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: clamp(16rem, 52svh, 32rem);
+  object-fit: contain;
+  margin-inline: auto;
+}
+#adapt .page :is(.graphic:not(.is-scrollable), .markledge-resources__inner, .component__body, .article__body, .accordion-item__body) img[src$=".svg" i] {
+  max-block-size: clamp(20rem, 65svh, 39rem);
+}
+#adapt .page .graphic:not(.is-scrollable) :is(.graphic__image-container, .graphic__link) {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+}
+#adapt .page .graphic:not(.is-scrollable) .graphic__image-container.has-attribution > .graphic__attribution {
+  position: static;
+  display: block;
+  inline-size: auto;
+  padding: 0;
+  transform: none;
+  background: none;
+  color: #51645e;
+  margin-block-start: .45rem;
+  font-size: .875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#adapt .page .graphic .graphic__link .graphic__attribution {
+  color: var(--cd-green);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+/* AILit uses the cover attribution for a teaser. Adapt provides its alt
+   text separately in the card details. Keep linked credits and lesson images. */
+#adapt[data-lxp-framework="ailit"] .boxmenu-item__image-container > .boxmenu-item__attribution:not(:has(a)) {
+  display: none;
+}
+/* One course header, independently of Adapt theme or the presence of groups. */
+#adapt .boxmenu .menu__header-inner { padding-block:.6rem 0; }
+#adapt .boxmenu .menu__title { line-height:1.2 !important; margin-block-end:.75rem; }
+#adapt .boxmenu .menu__body {
+  color: #43524c;
+  font-family: var(--cd-font);
+  font-size:clamp(1.0625rem,.96rem + .35vw,1.25rem) !important;
+  line-height:1.5;
+  font-weight:400;
+  & .menu__body-inner { font-size:inherit; line-height:inherit; }
+  margin:0;
+}
+#adapt .boxmenu .menu__body-inner > :last-child {margin-block-end:0}
+#adapt .boxmenu .menu__item-container { margin-block-start:1.5rem; padding-block-start:0; }
+#adapt .boxmenu .boxmenu-item__title { line-height:1.15 !important; margin-block-end:.75rem; }
+#adapt .boxmenu .boxmenu-item__body { line-height:1.5; color:var(--cd-copy); }
+#adapt .boxmenu .boxmenu-item__title-inner { hyphens:auto; overflow-wrap:anywhere; }
+#adapt .nav__inner:has(.markledge-course-home[aria-controls="lxp-contents"]) .nav__toc-btn {display:none}
+/* Each unit, including a child of a domain group, is a direct course
+   choice. The original domain heading remains available to screen readers. */
+#adapt .lxp-lessons :is(.boxmenu-group,.boxmenu-group__inner,
+    .boxmenu-group__container,.boxmenu-group__item-container-inner) {
+  display: contents;
+}
+#adapt .lxp-lessons .boxmenu-group__header {
+  position:absolute;
+  inline-size:1px;
+  block-size:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+#adapt .lxp-lessons .boxmenu-item__image {
+  aspect-ratio: 2.45;
+  object-fit:contain;
+  background:var(--cd-mist);
+  border-radius:.35rem;
+}
+#adapt .lxp-lessons .boxmenu-item__image-container { margin-block-end:.85rem; }
+@media (max-width:47.499em) {
+  #adapt .lxp-lessons .boxmenu-item { width:100%; min-width:0; }
+}
+/* Each visible row shares its tracks. Optional content collapses instead of
+   reserving blank lines. Leave the stacked phone cards in normal flow. */
+@supports (grid-template-rows: subgrid) and selector(:has(*)) {
+  @media screen and (min-width: 47.5em) {
+    #adapt .boxmenu__item-container-inner:is(.lxp-lessons,:not(:has(> .boxmenu-group))) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 .75rem;
+      align-content: start;
+      grid-auto-rows: max-content;
+
+      &:is([data-count='3'],:has(> .boxmenu-item:nth-child(3):last-child)) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      &[data-count='7'] {
+        grid-template-columns: repeat(6,minmax(0,1fr));
+        & .boxmenu-item {grid-column:span 2}
+        & .boxmenu-group:not(:first-child) .boxmenu-item {grid-column:span 3}
+      }
+      &[data-count='1'] {grid-template-columns: minmax(0,1fr); max-width:30rem}
+      & .boxmenu-item,
+      & .boxmenu-item :is(.boxmenu-item__inner,
+                             .boxmenu-item__details, .boxmenu-item__details-inner) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: subgrid;
+        min-inline-size: 0;
+        inline-size: auto;
+      }
+      & .boxmenu-item { grid-row: span 7; }
+      & .boxmenu-item__inner { grid-row: 1 / -1; margin: 0 0 .75rem; }
+      /* Size covers against their own column. Otherwise Firefox can use the
+         source bitmap's height when sizing the enclosing row subgrid. */
+      & .boxmenu-item__image-container {
+        grid-row: 1;
+        display: block;
+        container-type: inline-size;
+        margin: 0 0 .85rem;
+      }
+      & .boxmenu-item__image {
+        inline-size: 100cqw;
+        min-inline-size: 0;
+        block-size: auto;
+      }
+      & .boxmenu-item__details { grid-row: 2 / -1; margin: 0; }
+      & .boxmenu-item__details-inner { grid-row: 1 / -1; }
+      & .domain-badge { grid-row: 1; align-self: start; }
+      & .boxmenu-item__title { grid-row: 2; text-wrap: balance; }
+      & .boxmenu-item__body { grid-row: 3; }
+      & .boxmenu-item__duration { grid-row: 4; }
+      & .boxmenu-item__progress { grid-row: 5; margin-block-start: 0; }
+      & .boxmenu-item__button-container { grid-row: 6; }
+    }
+  }
+}
+/* Chapter cards and primary actions. */
+#adapt .boxmenu-item__inner {
+  border-color: var(--cd-line);
+  border-radius: .8rem;
+  color: var(--cd-copy);
+  box-shadow: 0 2px 5px #19372906;
+}
+#adapt .boxmenu-item__inner:focus-within { border-color: var(--cd-green); }
+#adapt :is(.menu-item__button,.btn__action,.btn__feedback,.btn__modelanswer,.markledge-course-answers__download,
+  .btn__reset,.markledge-reflection__reveal,.notify__btn,.submit-all button,
+  .pagenav__btn.btn-text,.media__transcript-btn):not(.is-disabled,.is-locked,:disabled,[aria-disabled=true]) {
+  background-color: var(--cd-green);
+  color: white;
+  border-radius: .45rem;
+  font-weight: 570;
+}
+#adapt :is(.menu-item__button,.btn__action,.btn__feedback,.btn__modelanswer,.markledge-course-answers__download,
+  .btn__reset,.markledge-reflection__reveal,.notify__btn,.submit-all button,
+  .pagenav__btn.btn-text,.media__transcript-btn):not(.is-disabled,.is-locked,:disabled,[aria-disabled=true]):hover,
+#adapt .media__transcript-btn[aria-expanded=true]:not(:disabled,.is-disabled) {
+  background-color: var(--cd-dark);
+  color: white;
+}
+
+/* Restrict choice fills to ungraded items: both versions attach marking
+   classes to the item itself, and keep their own icons, colours and feedback. */
+#adapt :is(
+  .mcq-item:not(.is-correct,.is-incorrect) > .mcq-item__label,
+  .gmcq-item:not(.is-correct,.is-incorrect) .gmcq-item__option,
+  .dropdown__btn
+):not(.is-disabled,:disabled,[aria-disabled=true]) {
+  border-radius: .62rem;
+  background-color: #fff;
+  box-shadow: inset 0 0 0 1px #8c9f96;
+  color: var(--cd-ink);
+}
+#adapt :is(.markledge-checkboxes__item,.markledge-multiple-choice-response__item) {
+  border-radius: .62rem;
+  border-color: #81958c;
+  accent-color: var(--cd-green);
+}
+#adapt :is(.markledge-checkboxes__input,.markledge-multiple-choice-response__input) {
+  accent-color: var(--cd-green);
+}
+#adapt :is(
+  .mcq-item:not(.is-correct,.is-incorrect) > .mcq-item__label,
+  .gmcq-item:not(.is-correct,.is-incorrect) .gmcq-item__option,
+  .dropdown__btn,.dropdown-item:not([aria-selected=true],:focus)
+):not(.is-disabled,:disabled,[aria-disabled=true]):hover {
+  color: var(--cd-ink);
+  background-color: #f0f7f2;
+}
+#adapt :is(
+  .mcq-item:not(.is-correct,.is-incorrect) > .mcq-item__label.is-selected,
+  .gmcq-item:not(.is-correct,.is-incorrect) .gmcq-item__label.is-selected .gmcq-item__option,
+  .markledge-checkboxes__item:has(input:checked),
+  .markledge-multiple-choice-response__item:has(input:checked),
+  .dropdown__btn[aria-expanded=true]
+) {
+  color: var(--cd-dark);
+  background-color: var(--cd-sage);
+  box-shadow: inset 0 0 0 2px var(--cd-green);
+  border-radius: .62rem;
+}
+#adapt .dropdown__list {
+  background-color: white;
+  border-color: var(--cd-green);
+  border-radius: .62rem;
+  box-shadow: 0 .45rem 1.7rem #173f291c;
+}
+#adapt .dropdown-item {
+  background-color: white;
+  color: var(--cd-ink);
+  border-color: var(--cd-line);
+}
+#adapt .dropdown-item:is([aria-selected=true],:focus) {
+  color: white;
+  background-color: var(--cd-dark);
+}
+#adapt .component :is(textarea,input[type=text],select) {
+  border-radius: .6rem;
+  font-family: var(--cd-font);
+}
+#adapt .component :is(textarea,input[type=text],select):not([aria-invalid=true],:disabled,.is-correct,.is-incorrect) {
+  border-color: #738a7e;
+}
+
+#adapt :is(.accordion-item__btn, .markledge-resources__panels summary) {
+  border-radius: .6rem;
+  background-color: var(--cd-mist);
+  color: var(--cd-ink);
+  box-shadow: inset 0 0 0 1px var(--cd-line);
+}
+#adapt .markledge-resources__panels details { border-radius: .65rem; }
+#adapt :is(.accordion-item__btn.is-visited,.accordion-item__btn:hover,
+  .markledge-resources__panels summary:hover,.narrative__controls,.notify__btn-icon) {
+  background-color: var(--cd-sage);
+  color: var(--cd-dark);
+}
+#adapt :is(.accordion-item__btn.is-selected,.accordion-item__btn[aria-expanded=true],
+  .markledge-resources__panels details[open] > summary,.narrative__strapline-btn,
+  .narrative__controls:hover,.notify__btn-icon:hover,.narrative__progress.is-visited) {
+  background-color: var(--cd-green);
+  color: #fff;
+}
+#adapt .narrative__progress:not(.is-visited,.is-selected) {
+  background-color: #728b7f;
+  border-color: white;
+}
+#adapt .narrative__progress.is-selected {
+  background-color: var(--cd-dark);
+  border-color: var(--cd-dark);
+}
+#adapt :is(.notify__popup,.markledge-course-answers) {
+  background-color: white;
+  border-color: var(--cd-line);
+  color: var(--cd-copy);
+  box-shadow: 0 1.4rem 5rem #091f1736;
+}
+#adapt .markledge-course-answers { border-radius: .8rem; }
+#adapt .markledge-course-answers::backdrop { background: #102e2659; }
+#adapt .markledge-course-answers__download { border-color: var(--cd-green); }
+#adapt .markledge-course-answers__close:hover {
+  color: var(--cd-dark);
+  background-color: var(--cd-sage);
+}
+#adapt .markledge-course-answers__entry { border-color: var(--cd-line); }
+#adapt .markledge-course-answers__response {
+  background-color: var(--cd-sage);
+  border-color: var(--cd-green);
+  border-radius: .35rem;
+}
+
+/* Some legacy templates remove the default outline altogether. */
+#adapt :is(.dropdown__btn, .btn-text, .markledge-section-rail, .markledge-section-tab,
+  .accordion-item__btn, .markledge-resources__panels summary):focus-visible,
+#adapt .mcq-item__input:focus-visible + .mcq-item__label,
+#adapt .gmcq-item__input:focus-visible + .gmcq-item__label {
+  outline: 3px solid #126743;
+  outline-offset: 2px;
+}
+#adapt :is(.markledge-section-tab,.markledge-section-rail,.abs__btn-tab-container .btn-text):focus-visible {
+  outline-offset: -3px;
+}
+@media (forced-colors: active) {
+  #adapt :is(.mcq-item__label, .gmcq-item__option, .dropdown__btn, .accordion-item__btn) {
+    border: 1px solid ButtonText;
+  }
+  #adapt :is(.mcq-item__label.is-selected, .gmcq-item__label.is-selected .gmcq-item__option,
+    .markledge-section-tab[aria-current],.abs__btn-tab-container .btn-text.is-selected) {
+    border: 2px solid Highlight;
+  }
+}
+/* In self-tests, the title is context. The question is the main prompt. */
+#adapt[data-lxp-assessment] .page :is(.article__title,.block__title,.component__title,.page__title) {
+  font: 520 clamp(1.025rem, 1rem + .11vw, 1.1rem)/1.35 var(--cd-font) !important;
+  color: var(--cd-heading);
+  letter-spacing: -.01em;
+  margin-block-end: .5rem;
+}
+#adapt[data-lxp-assessment] .page :is(.article__title-inner,.block__title-inner,.component__title-inner,.page__title-inner) {
+  font: inherit !important;
+}
+#adapt[data-lxp-assessment] .page :is(.component__body,.component__instruction,.mcq-item__text) {
+  text-align: start;
+}
+#adapt[data-lxp-assessment] .page .component__body strong {
+  font-weight: 670;
+}
+
+/* Self-tests: one original Adapt question at a time; the numeric strip
+   scrolls independently without moving the test, title or page arrows. */
+#adapt [data-test-slider] {
+  --rail:clamp(2.4rem,4vw,3.7rem);
+  --strip:4.1rem;
+  padding:calc(var(--strip) + .35rem) calc(var(--rail) + 1rem) 1.5rem;
+  box-sizing:border-box;
+}
+#adapt [data-test-slider] :is([data-test-inactive],.submit-all[hidden],.test-end[hidden]) {display:none!important}
+#adapt [data-test-slider] .test-strip {
+  position:fixed;inset:0 0 auto;z-index:31;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-rows:.34rem minmax(0,1fr);align-items:center;
+  height:var(--strip);gap:.33rem 1rem;padding:.45rem 1rem .37rem;
+  background:#fff;border-bottom:1px solid var(--cd-line);box-sizing:border-box;
+  color:var(--cd-copy);font:500 .92rem/1.3 var(--cd-font);
+}
+#adapt .test-progress {
+  appearance:none;display:block;grid-column:1/-1;
+  width:100%;height:100%;margin:0;border:none;border-radius:1rem;
+  color:#278158;background:#e8edee;overflow:hidden;
+}
+#adapt .test-progress::-webkit-progress-bar {background:#e8edee}
+#adapt .test-progress::-webkit-progress-value {background:#278158;border-radius:1rem}
+#adapt .test-progress::-moz-progress-bar {background:#278158;border-radius:1rem}
+#adapt .test-position {font-weight:650;min-width:4.8rem}
+#adapt .test-answered {font-variant-numeric:tabular-nums;white-space:nowrap}
+#adapt .test-numbers {
+  display:flex;align-items:stretch;justify-content:safe center;gap:.22rem;
+  min-width:0;height:100%;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;position:relative;overscroll-behavior-x:contain;
+}
+#adapt .test-numbers::-webkit-scrollbar {display:none}
+#adapt .test-number,#adapt .test-rail {
+  display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;padding:0;margin:0;
+  background:white;color:var(--cd-copy);
+  font:500 .94rem/1 var(--cd-font);cursor:pointer;
+  border:1px solid var(--cd-line);border-radius:.5rem;
+}
+#adapt .test-number {position:relative;flex:0 0 2.64rem}
+#adapt .test-number.has-answer {background:var(--cd-sage);color:var(--cd-dark)}
+#adapt .test-number.has-answer::after {
+  content:"";width:.26rem;height:.47rem;position:absolute;top:.23rem;right:.28rem;
+  border:solid currentColor;border-width:0 .116rem .116rem 0;transform:rotate(45deg);
+}
+#adapt .test-number[aria-current] {
+  color:var(--cd-dark);box-shadow:inset 0 -.19rem var(--cd-green);
+  background:var(--cd-sage);font-weight:700;border-color:#94b6a4;
+}
+#adapt .test-strip .test-rail {
+  position:fixed;top:var(--strip);bottom:0;
+  width:var(--rail);background:var(--cd-mist);color:var(--cd-dark);
+  font:400 2.1rem/1 system-ui,sans-serif;
+  border:none;border-radius:0;
+}
+#adapt .test-rail-prev {left:0}
+#adapt .test-rail-next {right:0}
+#adapt .test-strip .test-rail:disabled {visibility:hidden}
+#adapt .test-strip button:not(:disabled):hover {background:#e2f0e7;color:var(--cd-dark)}
+#adapt .test-strip button:focus-visible,#adapt .test-revisit:focus-visible {outline:.16rem solid #126743;outline-offset:-.2rem}
+#adapt [data-test-slider] :is(.article,.article__inner,.block,.block__inner,.component,.component__inner) {max-width:100%;box-sizing:border-box}
+#adapt [data-test-slider] :is(.article__inner,.block__inner,.component__inner) {padding-block:.3rem}
+#adapt [data-test-slider] :is(.component__instruction,.component__body) {margin-block-end:.6rem}
+#adapt [data-test-slider] :is(.test-end,.submit-all) {
+  max-width:56.25rem;width:100%;margin:.5rem auto;box-sizing:border-box;
+}
+#adapt [data-test-slider] .submit-all .js-btn-action {max-width:100%;margin-inline:auto}
+#adapt .test-end {
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;
+  padding:.65rem .85rem;background:var(--cd-mist);
+  border-radius:.6rem;font:500 .94rem/1.4 var(--cd-font);color:var(--cd-copy);
+}
+#adapt .test-revisit {
+  padding:.67rem 1rem;border-radius:.5rem;
+  font:600 .94rem/1.4 var(--cd-font);background:var(--cd-green);color:white;cursor:pointer;
+}
+@media (max-width:48rem) {
+  #adapt [data-test-slider] {--strip:5.7rem;padding-inline:.1rem}
+  #adapt [data-test-slider] .test-strip {
+    grid-template-columns:2.55rem minmax(0,1fr) 2.55rem;
+    grid-template-rows:.32rem 1.24rem minmax(0,1fr);gap:.32rem .45rem;
+    padding:.3rem .6rem .33rem;font-size:.86rem;
+  }
+  #adapt .test-position {grid-area:2/1/3/-1;justify-self:start}
+  #adapt .test-answered {grid-area:2/1/3/-1;justify-self:end}
+  #adapt .test-numbers {grid-area:3/2}
+  #adapt .test-strip .test-rail {position:static;width:100%;height:100%;border-radius:.5rem}
+  #adapt .test-strip .test-rail:disabled {visibility:visible;opacity:.33;cursor:default}
+  #adapt .test-rail-prev {grid-area:3/1}
+  #adapt .test-rail-next {grid-area:3/3}
+  #adapt [data-test-slider] :is(.test-end,.submit-all) {width:calc(100% - 1.25rem)}
+}
+@media(forced-colors:active){
+  #adapt .test-number[aria-current] {outline:2px solid Highlight;outline-offset:-.2rem}
+}
+#adapt [data-test-slider] .block__inner {max-width:57.25rem;margin-inline:auto}
+#adapt [data-test-slider] .component__container {margin-inline:0}
+#adapt [data-test-slider] .component__instruction {margin-block-start:.7rem}
+#adapt [data-test-slider] .component__body :is(p,strong):first-child {margin-block-start:0}
+#adapt [data-test-slider] .matching-item__title {
+  margin:0;padding:.6rem 0 .45rem;text-align:start;overflow-wrap:anywhere;line-height:1.45;
+}
+#adapt [data-test-slider] .dropdown__btn {min-height:2.9rem;line-height:1.34;padding-block:.68rem}
+#adapt [data-test-slider] .submit-all .js-btn-action {min-height:2.8rem;border-radius:.5rem}
+#adapt [data-test-slider] .matching-item {margin:.28rem 0 .5rem}
+#adapt [data-test-slider] .is-question {scroll-margin-top:calc(var(--strip) + 1rem)}
+@media (min-width:52rem) {
+  #adapt [data-test-slider] .matching__widget:has(.matching-item + .matching-item) .matching-item {
+    display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);
+    gap:1.25rem;align-items:center;padding-block:.4rem;
+  }
+}
+
+/* Compact course contents. The same disclosure stays on the native books
+   control above the lesson tabs, including in nested course menus. */
+#adapt button.markledge-course-home{
+  padding:0;background:white;color:var(--cd-dark);border:0;cursor:pointer
+}
+#adapt button.markledge-course-home:is(:hover,[aria-expanded=true]){background:var(--cd-sage)}
+#adapt #lxp-contents{
+  position:fixed;inset:calc(var(--toc-top) + .25rem) auto auto .5rem;
+  margin:0;padding:.48rem;box-sizing:border-box;z-index:1100;
+  width:min(24rem,100% - 1rem);
+  max-height:calc(100% - var(--toc-top) - .9rem);
+  overflow:auto;overscroll-behavior:contain;
+  color:var(--cd-ink);background:white;
+  border:1px solid var(--cd-line);border-radius:.7rem;box-shadow:0 .5rem 1.7rem #1733292b;
+  font:normal .94rem/1.35 var(--cd-font);text-align:left;
+}
+#adapt #lxp-contents [data-learning-domain]{
+  display:block;width:fit-content;margin:.65rem .6rem .14rem;
+  padding:.15rem .5rem;font-size:.81rem;font-weight:600;line-height:1.35;
+}
+#adapt #lxp-contents a{
+  display:block;padding:.52rem .64rem;color:var(--cd-copy);border-radius:.4rem;
+  text-decoration:none;font:inherit;white-space:normal;overflow-wrap:anywhere;
+}
+#adapt #lxp-contents a[data-overview]{
+  font-weight:600;border-bottom:1px solid var(--cd-line);color:var(--cd-dark)
+}
+#adapt #lxp-contents a[href]:hover{background:var(--cd-mist)}
+#adapt #lxp-contents a[aria-current]{
+  color:var(--cd-dark);background:var(--cd-sage);
+  box-shadow:inset .18rem 0 var(--cd-green);font-weight:600;
+}
+#adapt #lxp-contents a[aria-disabled]{color:#666}
+#adapt :is(#lxp-contents a,button.markledge-course-home):focus-visible{
+  outline:.13rem solid var(--cd-green);outline-offset:-.15rem
+}

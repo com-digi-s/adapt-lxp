@@ -1,5 +1,9 @@
 # Overview
 
+For the optional dashboard that joins two existing web exports, see the
+[ComDigiS web profile](web/comdigis/README.md). It builds separately from
+the SCORM wrapper and does not change the default package.
+
 ## Shared multi-framework product runtime (opt-in)
 
 The exporter selects the new runtime explicitly with

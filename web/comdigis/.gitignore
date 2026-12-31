@@ -1,0 +1,10 @@
+/live
+/original
+/package/
+/preview-cache/
+/search.json
+/release.json
+/*.png
+/*.pdf
+/*.log
+/__pycache__/
