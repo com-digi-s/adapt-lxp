@@ -99,6 +99,15 @@ export function createBreadcrumbs({root,app,catalog,closePanels,launch,openModul
         const heading=folders?'Kurspfad':lists[level.kind];
         panel.replaceChildren(label(heading,'strong'));
         panel.setAttribute('aria-label',heading);
+        if(levels.some(l=>l.kind==='lesson'||l.kind==='menu') &&
+           (folders||level.kind!=='module')){
+            const overview=document.createElement('button');
+            overview.type='button';
+            overview.dataset.overview='';
+            overview.insertAdjacentHTML('beforeend',icon('book'));
+            overview.append(label('Kursübersicht'));
+            panel.prepend(overview);
+        }
         const rows=folders?levels.map(x=>x.active):level.options;
         rows.forEach((node,i)=>{
             const button=document.createElement('button');
@@ -129,18 +138,23 @@ export function createBreadcrumbs({root,app,catalog,closePanels,launch,openModul
             selected.scrollIntoView({block:'nearest'});
         }
     }
+    function openInCourse(hash){
+        const frame=app.SCO_FRAME;
+        const course=levels.find(l=>l.kind==='course')?.active;
+        if(course && frame?.contentWindow && app.activeContext?.scoId===course.id)
+            frame.contentWindow.location.hash=hash;
+    }
     function choose(i){
         if(index<0){show(trigger,i);return;}
         const level=levels[index], node=level.options[i];
         if(level.active===node && index===levels.length-1){close(true);return;}
         close(true);
+        if(level.kind==='course' && level.active===node){openInCourse('#/');return;}
         if(level.kind==='module')openModule(catalog.indexOf(node));
         else if(level.kind==='course'||level.kind==='test')launch(node.id,null);
         else {
             // Stay inside the current Adapt session, including previously completed work.
-            const frame=app.SCO_FRAME;
-            if(frame?.contentWindow && app.activeContext?.scoId===levels[1]?.active.id)
-                frame.contentWindow.location.hash='/id/'+encodeURIComponent(node.id);
+            openInCourse('#/id/'+encodeURIComponent(node.id));
         }
     }
     trail.addEventListener('click',e=>{
@@ -151,6 +165,11 @@ export function createBreadcrumbs({root,app,catalog,closePanels,launch,openModul
     });
     panel.addEventListener('click',e=>{
         const b=e.target.closest('button');
+        if(b?.hasAttribute('data-overview')){
+            close(true);
+            openInCourse('#/');
+            return;
+        }
         if(b)choose(Number(b.dataset.choice));
     });
     function navigate(e){

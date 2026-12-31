@@ -57,22 +57,17 @@ async function test(area) {
       });
       assert(header.title?.endsWith(course.title) && !!header.body && !header.generic,course.title+' '+JSON.stringify(header).slice(0,200));
       if(area==='ailit' && i===8)assert(header.body.includes('Visualisierungen und Prototypen entwickeln'));
-      const contents=await read(()=>{
-        const doc=App.SCO_FRAME.contentDocument, trigger=doc.querySelector('.markledge-course-home');
-        const panel=doc.querySelector('#lxp-contents');
-        if(!panel || !trigger?.offsetWidth) return {missing:true,trigger:trigger?.outerHTML};
-        trigger.click();
-        const data={
-          opened:!!panel.offsetWidth,
-          pages:[...panel.querySelectorAll('a[href][data-page]')].map(a=>[a.dataset.page,a.textContent]),
-          labels:[...panel.querySelectorAll('[data-learning-domain]')].map(el=>el.textContent),
+      const nav=await read(()=>{
+        const doc=App.SCO_FRAME.contentDocument;
+        const root=document.querySelector('#learning-home').shadowRoot;
+        return {
+          bar:doc.querySelector('.nav')?.offsetHeight || 0,
+          top:parseFloat(doc.defaultView.getComputedStyle(doc.querySelector('#wrapper')).paddingTop),
+          books:!!doc.querySelector('.markledge-course-home')?.offsetWidth,
+          course:root.querySelector('#trail button[data-level=course]')?.innerText.trim()
         };
-        trigger.click();
-        return {...data,closed:!panel.offsetWidth};
       });
-      const order=new Map(course.menus.map((menu,n)=>[menu.id,n]));
-      const list=[...course.pages].sort((a,b)=>(order.get(a.parentId)??-1)-(order.get(b.parentId)??-1));
-      assert.deepEqual(contents,{opened:true,pages:list.map(p=>[p.id,p.title]),labels:[...new Set(list.map(p=>p.domain))],closed:true},course.title+' '+JSON.stringify(contents));
+      assert.deepEqual(nav,{bar:0,top:0,books:false,course:course.title});
       for(const width of [1440,840,390]) {
         await size(width);
         await pause(140);

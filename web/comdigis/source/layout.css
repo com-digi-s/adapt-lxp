@@ -547,6 +547,10 @@ i[data-icon=selected] svg{width:1.16rem;height:1.16rem;stroke-width:2.65;color:v
 #siblings button[aria-current]{background:#edf6f0;color:#115637;font-weight:620}
 #siblings button[aria-current] i{color:var(--green)}
 #siblings button i{width:1.2rem}
+#siblings button[data-overview]{
+ color:var(--green);font-weight:600;gap:.65rem;
+ border-bottom:1px solid var(--line);border-radius:.32rem .32rem 0 0;
+}
 #siblings button span{min-width:0;overflow-wrap:anywhere}
 #siblings button[data-level] small{width:5.25rem;margin:0}
 #siblings button .domain-badge,#trail .domain-badge{

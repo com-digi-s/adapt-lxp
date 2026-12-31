@@ -1,4 +1,4 @@
-import { attachContents } from './contents.js';
+import { markProse } from './reading.js';
 import { attachTestSlider } from './test-slider.js';
 import { createView } from './view.js';
 
@@ -37,7 +37,8 @@ export async function connect(Base, contract, dashboard, assets) {
     function attachDomains(Adapt, doc, course) {
         if (!course || decorated.has(Adapt)) return;
         decorated.add(Adapt);
-        attachContents(Adapt, doc, course);
+        Adapt.on('pageView:ready', view => markProse(view?.el || doc));
+        markProse(doc);
         const pages = new Map(course.pages.map(page => [page.id, page]));
         const sections = new Map(course.menus.map(menu=>[menu.id,menu.sectionDomain]));
         // Use the player's own grouped BoxMenu, rather than flattening the

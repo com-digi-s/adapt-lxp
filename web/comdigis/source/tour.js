@@ -22,7 +22,7 @@ export function createTour(root, syncExpanded) {
       if ($('#trail [data-level=test]')) {
         add('#trail', 'Selbsttest wechseln', 'Über den Namen des Tests können Sie zwischen Einstiegs- und Abschlusstest wechseln. Der Rundgang lässt Ihren laufenden Versuch offen.');
       } else {
-        add('#trail', 'Im Kurs navigieren', 'Über den Kurstitel finden Sie andere Kurse im Modul. Das Bücher-Symbol links unter dieser Leiste öffnet das Inhaltsverzeichnis des aktuellen Kurses.');
+        add('#trail', 'Im Kurs navigieren', 'Öffnen Sie den Namen der Lerneinheit, um zur Kursübersicht oder zu einer anderen Lerneinheit zu wechseln. Die übrigen Ebenen erreichen Sie auf kleinen Bildschirmen über die drei Punkte.');
       }
       add('#changeFrame', 'Lernbereich wechseln', 'Hier wechseln Sie zwischen digitalen Kompetenzen und KI-Kompetenz.');
     }

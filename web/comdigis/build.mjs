@@ -16,6 +16,9 @@ for (const name of ['layout.css','lesson.css']) {
   files.set(name,Buffer.concat([files.get('domains.css'),Buffer.from('\n'),files.get(name)]));
 }
 files.delete('domains.css');
+// Shared by both Adapt exports, delivered in the existing versioned skin.
+files.set('lesson.css',Buffer.concat([files.get('lesson.css'),Buffer.from('\n'),files.get('reading.css')]));
+files.delete('reading.css');
 // A DigComp section already names its domain. Style it without repeating the label.
 for (const mod of catalog.digcomp) for (const course of mod.courses) {
   for (const menu of course.menus) {

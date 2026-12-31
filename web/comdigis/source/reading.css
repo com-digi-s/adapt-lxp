@@ -1,0 +1,144 @@
+/* Presentation only: one grid for both learning areas. No assessment, menu or SCORM overrides. */
+#adapt.lxp-native-reading[data-lxp-framework]:not([data-lxp-assessment]) {
+  --seite: min(69rem, 100%, calc(100vw - 9rem));
+  --tinte:#182822;
+  --wald:#006c40;
+  --linie:#cbd9d0;
+  --columns: repeat(2, minmax(0, 1fr));
+  --satz: clamp(1.04rem,1rem + .12vw,1.125rem);
+  --abstand: clamp(1.3rem,2.1vw,2.3rem);
+  & :is(.markledge-course-home,.markledge-course-parent,.markledge-course-answers__open),
+  & .nav__inner:has(.markledge-section-nav) :is(.nav__toc-btn,.nav__back-btn,.nav__drawer-btn,.pagelevelprogress__nav-btn) {display:none!important}
+  & .markledge-section-progress {height:.2rem!important}
+  /* The course overview has no block navigation. Keep keyboard skip links
+     reachable, but give the empty Adapt bar no space in either theme. */
+  & #wrapper.location-menu {padding-block-start:0!important}
+  & body:has(#wrapper.location-menu) .nav {
+    height:0!important; min-height:0!important; padding:0!important;
+    border:0!important; background:none!important; box-shadow:none!important;
+    & .nav__inner {height:0!important; min-height:0!important; padding:0!important}
+    & .nav__inner > :not(.nav__skip-btn) {display:none!important}
+  }
+  & .page .reading-space { display:none }
+  & .page .article__inner {
+    padding:clamp(.65rem,1.25vh,1.25rem) 0 2.2rem!important;
+    box-sizing:border-box; inline-size:var(--seite)!important; max-inline-size:var(--seite)!important; margin-inline:auto!important;
+  }
+  & .page :is(.block__inner,.article__header-inner,.component:is(.text,.graphic,.markledgeparagraph) > .component__inner) {padding:0!important;}
+  & .page .block {margin-block:0 1.65rem!important}
+  & .page .article__header {margin:0 0 1.1rem; padding:0}
+  & .page :is(.article__title,[data-markledge-section-unit="block"] .block__title),
+  & .page[data-markledge-section-unit="block"] .block__title {
+    font:650 clamp(1.55rem,1.1rem + 1.12vw,2.13rem)/1.16 var(--cd-font)!important;
+    color:var(--cd-heading); letter-spacing:-.032em; text-wrap:balance; margin:0 0 .6rem!important;
+  }
+  & .page :is(.article__title,.block__title,.component__title) :is(.js-heading,.js-heading-inner) {
+    font:inherit!important;letter-spacing:inherit!important; color:inherit!important;
+  }
+  & .page .component__title, & .page[data-markledge-section-unit="block"] .component__title {
+    font:700 clamp(1.06rem,1rem + .16vw,1.2rem)/1.27 var(--cd-font)!important;
+    color:var(--cd-heading); letter-spacing:-.015em; margin:0 0 .72rem;
+  }
+  & .page :is(.text__body,.graphic__body,.article__body,.block__body,.accordion-item__body,.narrative__content-body) {
+    font:400 var(--satz)/1.44 var(--cd-font)!important;
+    margin:0!important;
+    & :is(p,li,.component__body-inner,.article__body-inner,.block__body-inner) {
+      color:var(--tinte);font:inherit!important; text-align:start!important; letter-spacing:0;
+      word-spacing:normal; text-wrap:pretty; hyphens:manual;
+    }
+    & p {margin:0 0 .75em!important}
+    & p:last-child {margin-bottom:0!important}
+    & a{color:var(--wald);text-decoration-color:#8ebca4;text-underline-offset:.13em;font-family:inherit}
+  }
+  & .page :is(.component__instruction,.mcq__body,.mcq-item__text,.matching-item__title) {
+    font:400 1.04rem/1.39 var(--cd-font)!important;
+    & :is(p,.component__instruction-inner,.mcq-item__text-inner) {font:inherit!important;text-align:start!important;line-height:inherit!important}
+  }
+  & .page .component__instruction {margin:0 0 .82rem}
+  & .page .mcq-item__text {color:inherit}
+  & .page :is(.tutor__title,.tutor__title-inner) {
+    font:650 1.125rem/1.3 var(--cd-font)!important;
+    color:var(--cd-dark);
+    text-wrap:pretty;
+  }
+  & .page .tutor__body {font:400 1.04rem/1.45 var(--cd-font)!important}
+  & .page .markledge-graphic-caption__caption {
+    font:400 .9rem/1.37 var(--cd-font)!important; color:#52605b;
+    padding:0!important;margin:.55rem 0 0!important; text-wrap:pretty;
+    & p {font:inherit!important;margin:0!important}
+  }
+  & .page .markledge-graphic-caption__figure {margin:0!important}
+  & .page .text.is-full:only-child .text__body-inner {max-width:74ch;margin-inline:0}
+  & .page .block:has(.markledgeparagraph) {border-top:1px solid var(--linie);padding-top:1.35rem}
+  & .page .markledge-paragraph__input {border:1px solid #91aa9c;border-radius:.28rem;min-height:6.25rem;height:6.25rem; padding:.75rem 1rem;resize:vertical;font:400 1rem/1.4 var(--cd-font)}
+  & .page .markledge-paragraph__label {font:700 .93rem/1.3 var(--cd-font);color:#445850}
+  & .page .markledgeparagraph .component__title {font:650 1.22rem/1.24 var(--cd-font)!important;}
+  & .page .markledgeparagraph .component__instruction {margin:0}
+  & .page .article:has(> .article__inner > .block__container > .block + .block) .block__container>.block:first-child {margin-bottom:1.3rem!important;}
+  & .page .article:has(> .article__inner > .block__container > .block + .block) .block:first-child .text.is-full .text__body-inner:not(.reading-columns) {
+    max-width:76ch; margin-inline:0;color:var(--tinte);
+  }
+  & .page .article:has(> .article__inner > .block__container > .block + .block) .block:first-child .text.is-full p:first-child:only-child {
+    font:400 clamp(1.1rem,1rem + .24vw,1.225rem)/1.37 var(--cd-font)!important; color:#293a32;
+  }
+  & .page blockquote {margin:.3rem 0 1.25rem!important;border-inline-start:.18rem solid #66a783;padding-inline-start:1.1rem!important;}
+  @media (min-width:47.5em) {
+    & .page .markledgeparagraph.is-full:only-child>.component__inner:has(.markledge-paragraph__widget),
+    & .page .component__container:has(>.is-left):has(>.is-right):not(:has(>:nth-child(3))) {
+      display:grid; grid-template-columns:var(--columns); gap:var(--abstand);
+      align-items:start; margin-inline:0;
+      & > .component {
+        min-width:0; width:100%!important; padding:0!important; max-width:none!important; margin:0!important;
+        grid-row:1;
+      }
+      & > .is-left {grid-column:1}
+      & > .is-right {grid-column:2}
+      & > .component > .component__inner {padding-inline:0!important}
+    }
+    & .page .component__container:has(>.is-question)>.graphic:not(.is-scrollable) .graphic__inner:has(>figure):not(:has(.graphic__instruction)) {
+      display:grid;
+      & :is(.graphic__header,.graphic__header-inner) {display:contents}
+      & .graphic__body {grid-row:3; padding-block-start:.85rem}
+      & figure {grid-row:2}
+    }
+    /* Align headings and figures, including portrait / landscape pairs. */
+    @supports(grid-template-rows:subgrid) {
+      & .page .component__container:has(>.graphic.is-left figure):has(>.graphic.is-right figure):not(:has(>:nth-child(3),.is-scrollable,.graphic__instruction)) {
+        row-gap:0;
+        & > .graphic, & .graphic__inner {
+          grid-row:1/4; display:grid; grid-template-rows:subgrid; align-self:stretch;
+        }
+        & :is(.graphic__header,.graphic__header-inner) {display:contents}
+        & .graphic__title {grid-row:1}
+        & figure {grid-row:2}
+        & .graphic__body {grid-row:3; padding-block-start:.8rem}
+        & .graphic__image {max-block-size:clamp(15rem,34svh,23rem)}
+        &:not(:has(.is-left .graphic__body)) .is-right .graphic__body {margin-inline-start:calc(-100% - var(--abstand))!important}
+        &:not(:has(.is-right .graphic__body)) .is-left .graphic__body {margin-inline-end:calc(-100% - var(--abstand))!important}
+      }
+    }
+  }
+  @media(min-width:57rem) and (min-height:42rem) {
+    & .page .text.is-full:only-child .text__body-inner.reading-columns {
+      max-width:none; column-count:2; column-gap:var(--abstand);
+      & p {widows:3; orphans:3}
+    }
+  }
+  @media(min-width:47.5em) {
+    & .page .component__container:has(>.graphic.is-left figure):has(>.graphic.is-right figure):has(.graphic__body p+p):not(:has(.is-left .graphic__body):has(.is-right .graphic__body),:has(.is-scrollable,.graphic__instruction)) .graphic__body-inner {
+      column-count:2; column-gap:var(--abstand);
+      & p {widows:3; orphans:3; break-inside:avoid}
+    }
+  }
+  @media(width < 47.5em) {
+    --seite:min(100%, calc(100vw - 3rem));
+    & .page .component__container:has(>.is-left):has(>.is-right) {
+      display:flex; flex-direction:column; gap:1.2rem;
+      & > .component {width:100%!important; margin:0!important; min-width:0;}
+      & > .component > .component__inner {padding-inline:0!important}
+    }
+    & .page .component+.component {margin-block-start:1.2rem}
+    & .page .markledge-paragraph__widget {margin-block-start:.7rem;}
+    & .markledge-section-tabs:has(.markledge-section-tab) {display:flex!important;overflow-x:auto;align-items:center}
+  }
+}

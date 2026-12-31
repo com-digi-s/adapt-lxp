@@ -51,6 +51,13 @@ den Prüfsummen ins Release, auch wenn die Kennung der Oberfläche gleich
 bleibt. Der Eingabeordner wird nicht verändert. Im AAT sollte **Configuration
 settings → Accessibility → Enabled** bereits beim Veröffentlichen aktiv sein.
 
+Das gemeinsame Leseraster (`source/reading.css` und `source/reading.js`)
+verwendet die Links-/Rechtszuordnung der Adapt-Blöcke. Der Kurspfad
+öffnet die Kursübersicht im selben Lernfenster. Nur in Lerneinheiten
+erscheint darunter die Blocknavigation mit dem Fortschritt. Der Notizknopf
+oben rechts öffnet die native Notizansicht, sofern vorhanden, sonst den
+Notizblock des Lernbereichs.
+
 ## Browserabnahme
 
 In einem zweiten Terminal mit denselben Umgebungsvariablen und
@@ -58,6 +65,7 @@ In einem zweiten Terminal mit denselben Umgebungsvariablen und
 
 ```sh
 node acceptance.mjs
+node contents-check.mjs
 node cards-check.mjs http://127.0.0.1:8799/ --all
 node hotgraphics-check.mjs
 node slider-complete-local.mjs

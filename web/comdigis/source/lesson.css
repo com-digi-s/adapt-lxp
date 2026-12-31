@@ -236,7 +236,6 @@
 #adapt .boxmenu .boxmenu-item__title { line-height:1.15 !important; margin-block-end:.75rem; }
 #adapt .boxmenu .boxmenu-item__body { line-height:1.5; color:var(--cd-copy); }
 #adapt .boxmenu .boxmenu-item__title-inner { hyphens:auto; overflow-wrap:anywhere; }
-#adapt .nav__inner:has(.markledge-course-home[aria-controls="lxp-contents"]) .nav__toc-btn {display:none}
 /* Each unit, including a child of a domain group, is a direct course
    choice. The original domain heading remains available to screen readers. */
 #adapt .lxp-lessons :is(.boxmenu-group,.boxmenu-group__inner,
@@ -597,41 +596,4 @@
     display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);
     gap:1.25rem;align-items:center;padding-block:.4rem;
   }
-}
-
-/* Compact course contents. The same disclosure stays on the native books
-   control above the lesson tabs, including in nested course menus. */
-#adapt button.markledge-course-home{
-  padding:0;background:white;color:var(--cd-dark);border:0;cursor:pointer
-}
-#adapt button.markledge-course-home:is(:hover,[aria-expanded=true]){background:var(--cd-sage)}
-#adapt #lxp-contents{
-  position:fixed;inset:calc(var(--toc-top) + .25rem) auto auto .5rem;
-  margin:0;padding:.48rem;box-sizing:border-box;z-index:1100;
-  width:min(24rem,100% - 1rem);
-  max-height:calc(100% - var(--toc-top) - .9rem);
-  overflow:auto;overscroll-behavior:contain;
-  color:var(--cd-ink);background:white;
-  border:1px solid var(--cd-line);border-radius:.7rem;box-shadow:0 .5rem 1.7rem #1733292b;
-  font:normal .94rem/1.35 var(--cd-font);text-align:left;
-}
-#adapt #lxp-contents [data-learning-domain]{
-  display:block;width:fit-content;margin:.65rem .6rem .14rem;
-  padding:.15rem .5rem;font-size:.81rem;font-weight:600;line-height:1.35;
-}
-#adapt #lxp-contents a{
-  display:block;padding:.52rem .64rem;color:var(--cd-copy);border-radius:.4rem;
-  text-decoration:none;font:inherit;white-space:normal;overflow-wrap:anywhere;
-}
-#adapt #lxp-contents a[data-overview]{
-  font-weight:600;border-bottom:1px solid var(--cd-line);color:var(--cd-dark)
-}
-#adapt #lxp-contents a[href]:hover{background:var(--cd-mist)}
-#adapt #lxp-contents a[aria-current]{
-  color:var(--cd-dark);background:var(--cd-sage);
-  box-shadow:inset .18rem 0 var(--cd-green);font-weight:600;
-}
-#adapt #lxp-contents a[aria-disabled]{color:#666}
-#adapt :is(#lxp-contents a,button.markledge-course-home):focus-visible{
-  outline:.13rem solid var(--cd-green);outline-offset:-.15rem
 }

@@ -289,8 +289,17 @@ function drawTest(k){
 
 const noteKey='comdigis:notes:'+app.contract.package.id;
 function notes(){
- const native=app.SCO_FRAME?.contentDocument?.querySelector('.markledge-course-answers__open');
- if(native&&!native.disabled&&native.getClientRects().length){native.click();return}
+ // Only the toolbar icon is visible; Adapt still owns the course notes.
+ const doc=app.activeContext?.role==='learning' && app.SCO_FRAME?.contentDocument;
+ const native=doc && doc.querySelector('.markledge-course-answers__open:not(:disabled)');
+ if(native){
+  native.click();
+  const diary=doc.querySelector('dialog.markledge-course-answers[open]');
+  if(diary){
+   diary.addEventListener('close',()=>$('.nNotes').focus({preventScroll:true}),{once:true});
+   return;
+  }
+ }
  let note='';
  try{note=localStorage.getItem(noteKey)||''}catch{}
  pop('Meine Notizen','<label for="pad">Persönliche Notiz zum Lernbereich</label><textarea id="pad" placeholder="Was möchten Sie festhalten?">'+esc(note)+'</textarea><p class="small" role="status" id="noteStatus">Diese Notiz bleibt in diesem Browser. Antworten auf Reflexionsfragen finden Sie im jeweiligen Kurs.</p><div class="actions"><button class="btn" id="download" data-do="download" '+(note.trim()?'':'disabled')+'>Markdown herunterladen '+icon('save')+'</button></div>');
