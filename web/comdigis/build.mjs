@@ -1,4 +1,5 @@
 import {courseCards} from './course-cards.mjs';
+import {hotgraphicConfigs} from './hotgraphics.mjs';
 import {compile,entry} from './fast.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -31,6 +32,7 @@ for(const [area,prefix] of [['digcomp',''],['ailit','ailit/']]){
  const contract=JSON.parse(read(base+'/'+prefix+'lxp-contract.json'));
  const frameworkId=contract.frameworks.find(x=>x.prefix===(area==='ailit'?'AILit':'DigComp')).id;
  packages[area]={id:contract.package.id,revision:contract.package.revision,frameworkId};
+ if(area==='digcomp')dependencies.push(...hotgraphicConfigs({contract,base,output,inputs,sha}));
  // Touch Punch dereferences $.ui.mouse on touch devices. Declare the actual AMD dependency.
  for(const a of contract.assessments.filter(a=>a.frameworkId===frameworkId)){
   assert.match(a.scoId,/^sco-[a-f0-9]{32}$/);

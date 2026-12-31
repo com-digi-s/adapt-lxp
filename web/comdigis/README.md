@@ -44,6 +44,13 @@ Ausweichen `LXP_PREVIEW_PORT` setzen). Der Build veröffentlicht nichts.
 `release.json` nennt die Eingabe- und Ausgabedateien mit Prüfsummen.
 Nur die dort gelisteten Ausgaben gehören zur jeweiligen Version.
 
+Für ältere DigComp-Lernkurse mit Hotgraphics prüft der Build die
+Dialogsteuerung. Ist sie abgeschaltet, liegt eine korrigierte Kopie von
+`scos/<Kurs-ID>/course/config.json` in der Ausgabe. Sie gehört zusammen mit
+den Prüfsummen ins Release, auch wenn die Kennung der Oberfläche gleich
+bleibt. Der Eingabeordner wird nicht verändert. Im AAT sollte **Configuration
+settings → Accessibility → Enabled** bereits beim Veröffentlichen aktiv sein.
+
 ## Browserabnahme
 
 In einem zweiten Terminal mit denselben Umgebungsvariablen und
@@ -52,6 +59,7 @@ In einem zweiten Terminal mit denselben Umgebungsvariablen und
 ```sh
 node acceptance.mjs
 node cards-check.mjs http://127.0.0.1:8799/ --all
+node hotgraphics-check.mjs
 node slider-complete-local.mjs
 ```
 
