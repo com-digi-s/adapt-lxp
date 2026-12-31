@@ -58,6 +58,11 @@ erscheint darunter die Blocknavigation mit dem Fortschritt. Der Notizknopf
 oben rechts öffnet die native Notizansicht, sofern vorhanden, sonst den
 Notizblock des Lernbereichs.
 
+Der KI-Lernpfad „Quellenarbeit“ verlinkt einzelne Lerneinheiten. Der Build
+prüft in `lesson-paths.mjs` Kurskennung, Seitenkennung und Titel. Die
+Nummerierung zeigt die Reihenfolge, keinen aus dem Gesamtkurs abgeleiteten
+Lernstand. Die DigComp-Pfade stammen weiter aus dem Paketvertrag.
+
 ## Browserabnahme
 
 In einem zweiten Terminal mit denselben Umgebungsvariablen und
@@ -66,6 +71,7 @@ In einem zweiten Terminal mit denselben Umgebungsvariablen und
 ```sh
 node acceptance.mjs
 node contents-check.mjs
+node names-check.mjs
 node cards-check.mjs http://127.0.0.1:8799/ --all
 node hotgraphics-check.mjs
 node slider-complete-local.mjs

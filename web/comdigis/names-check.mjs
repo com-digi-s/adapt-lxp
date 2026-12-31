@@ -1,10 +1,11 @@
 // node names-check.mjs [http://127.0.0.1:8799/ | https://lxp.crealabs.org/]
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { lessonPaths } from './lesson-paths.mjs';
 import { Cdp, capture, evaluate, launchChromium, waitFor } from './browser-harness.mjs';
 
 const start = new URL(process.argv[2] || 'http://127.0.0.1:8799/');
-assert(['http://127.0.0.1:8799/', 'https://lxp.crealabs.org/'].includes(start.href));
+assert(['http://127.0.0.1:8799/', 'http://127.0.0.1:18766/', 'https://lxp.crealabs.org/'].includes(start.href));
 const json = file => JSON.parse(readFileSync(new URL(file, import.meta.url)));
 const { catalog } = json('./search.json');
 
@@ -80,6 +81,12 @@ async function exercise(area) {
   const modules = catalog[area];
   const courses = modules.flatMap(m => m.courses);
   const steps = pathways.flatMap(p => p.courseIds).map(id => courses.find(c => c.id === id));
+  const lessons = (lessonPaths(catalog)[area] || []).flatMap(p=>p.lessons);
+  if(area==='ailit') assert.equal(lessons.length,5);
+  for (const {id,page} of lessons) {
+    const title = courses.find(c=>c.id===id).pages.find(p=>p.id===page).title;
+    steps.push({id,page,title});
+  }
   const scores = {};
   const expected = modules.map(({ title,courses },i) => {
     let total = 0;
@@ -133,7 +140,9 @@ async function exercise(area) {
       }
       assert.deepEqual(state.errors,[],name + ': ' + state.errors.join(', '));
       assert.equal(state.hidden,!steps.length,name);
-      assert.deepEqual(state.courses,steps.map(({title,id}) => [
+      assert.deepEqual(state.courses,steps.map(({title,id,page},i) => page ? [
+        title,(i+1)+' von '+lessons.length+': '+title,'station'
+      ] : [
         title,title + ', ' + scores[id] + ' %',scores[id] ? 'done':'open'
       ]),name);
       assert.deepEqual(state.modules,expected,name);
@@ -158,7 +167,7 @@ async function exercise(area) {
       return { jumps,launches };
     });
     assert.deepEqual(clicks.jumps,modules.map(m => m.title));
-    assert.deepEqual(clicks.launches,steps.map(c => [c.id,null]));
+    assert.deepEqual(clicks.launches,steps.map(c => [c.id,c.page??null]));
     assert.deepEqual(errors,[]);
     console.log(area,'OK: empty, unknown, progress, labels, status, click targets');
   } finally { cdp?.close(); await browser.close(); }

@@ -119,6 +119,7 @@ export async function connect(Base, contract, dashboard, assets) {
             try {
                 const model = () => dashboard.buildDashboardModel(this, this.preferredFramework());
                 const view = createView({app:this, model, root, framework, catalog:manifest.catalog, quotes:manifest.quotes,
+                    lessonPaths:manifest.lessonPaths[framework],
                     loadIndex: () => read('search.json').then(JSON.parse)});
                 document.body.prepend(host);
                 this.home = view;

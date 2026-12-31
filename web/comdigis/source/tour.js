@@ -32,7 +32,7 @@ export function createTour(root, syncExpanded) {
       add('#resume', 'Weiterlernen', 'Über diesen Eintrag kehren Sie zu der Stelle zurück, an der Sie zuletzt gelernt haben.');
       add('#list .mod > button', 'Ein Modul öffnen', 'Ein Klick auf den Modulnamen zeigt die Kurse. Der Balken zeigt, wie weit Sie im Modul sind. Testergebnisse zählen hier nicht mit.');
       add('#group0 .row', 'Einen Kurs starten', 'Ein Klick auf den Kurstitel öffnet die Kursübersicht. Dort wählen Sie eine Lerneinheit aus.', null, true);
-      add('#paths .track', 'Einem Lernpfad folgen', 'Ein Lernpfad verbindet Kurse zu einem Thema. Wählen Sie den Namen eines Kurses, um ihn direkt zu öffnen.', '#paths .trackname');
+      add('#paths .track', 'Einem Lernpfad folgen', 'Ein Lernpfad verbindet Kurse oder Lerneinheiten zu einem Thema. Wählen Sie eine Station, um direkt einzusteigen.', '#paths .trackname');
       add('.graphs > section:first-child', 'Lernpuls', 'An welchen Tagen haben Sie gelernt? Der Lernpuls zeigt Ihre Lernzeit pro Tag für die letzten sieben Tage.', '[data-do="pulse"]');
       add('.graphs > section:last-child', 'Lernradar', 'Im Lernradar sehen Sie Ihren Fortschritt je Modul. Die Prozentwerte zeigen, wie viel Sie bearbeitet haben. Sie sind keine Testnoten.', '[data-do="radar"]');
       add('#final', 'Abschlusstest', 'Hier können Sie Ihr Wissen erneut prüfen. Über das kleine „i“ neben einer Überschrift erfahren Sie mehr über den jeweiligen Bereich.', '#final .info');

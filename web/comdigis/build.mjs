@@ -1,4 +1,5 @@
 import {courseCards} from './course-cards.mjs';
+import {lessonPaths} from './lesson-paths.mjs';
 import {hotgraphicConfigs} from './hotgraphics.mjs';
 import {compile,entry} from './fast.mjs';
 import fs from 'node:fs';
@@ -58,7 +59,7 @@ for(const [area,prefix] of [['digcomp',''],['ailit','ailit/']]){
 }
 assert(quotes?.length>1,'Regenerate the dashboard index including quotes');
 courseCards({catalog,base,assets:process.argv[5]||base,files,inputs,sha});
-files.set('manifest.json',JSON.stringify({packages,catalog,quotes}));
+files.set('manifest.json',JSON.stringify({packages,catalog,quotes,lessonPaths:lessonPaths(catalog)}));
 files.set('search.json',JSON.stringify(search));
 compile({files, base, inputs, sha, catalog, markledge:process.argv[4]||'.', assets:process.argv[5]});
 const version = 'lernansicht-'+sha(read('fast.mjs')+'|'+startup+'|'+[...files].map(([n,b])=>n+sha(b)).join('|')).slice(0,14);

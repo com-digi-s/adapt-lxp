@@ -132,6 +132,8 @@ h3{font-size:clamp(1.28rem,2vw,1.49rem);letter-spacing:-.018em}
 .steps button:not(:last-child):before{content:'';position:absolute;top:.62rem;left:calc(50% + 1rem);width:calc(100% - 2rem);height:2px;background:var(--line)}
 .steps .done{color:var(--green)}
 .steps .open{color:#7a878d}
+i.station{width:1.28rem;height:1.28rem;border-radius:50%;background:var(--green);color:white;font-size:.81rem;font-weight:600}
+.row .station+span small{display:block;color:var(--gray);white-space:normal;margin-top:.18rem}
 .steps button:hover span,.radar-grid button:hover span{text-decoration:underline;text-underline-offset:.16em}
 .graphs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .chart{text-align:center;padding:1.16rem var(--pad);display:grid;align-content:center;justify-items:center;gap:.5rem;color:var(--gray);font-size:.93rem;height:calc(100% - 2.85rem)}

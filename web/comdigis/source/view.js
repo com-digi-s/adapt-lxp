@@ -3,7 +3,7 @@ import {createBreadcrumbs} from './breadcrumbs.js';
 import {createSearch} from './search.js';
 import {bindOpen, navigateToBlock} from './links.js';
 
-export function createView({app, model, root, framework, catalog, quotes, loadIndex}){
+export function createView({app, model, root, framework, catalog, quotes, loadIndex, lessonPaths=[]}){
 const $=s=>root.querySelector(s);
 const $$=s=>Array.from(root.querySelectorAll(s));
 const el=s=>root.getElementById(s);
@@ -55,7 +55,7 @@ function pop(title,body,kicker=topics[framework],domain){
  (el('query')||el('dialogTitle')).focus({preventScroll:true});
  dialog.scrollTop=0;
 }
-let snapshot, byCourse;
+let snapshot, byCourse, paths;
 let expanded = new Set();
 const screen = el('screen');
 const info=()=>catalog[framework];
@@ -354,8 +354,9 @@ root.addEventListener('click',e=>{
   case 'lesson':openLesson(d.f||framework,m,c,p);break;
   case 'resume':launch(snapshot.bookmark.scoId,snapshot.bookmark.contentId);break;
   case 'path':{
-   const path=snapshot.pathways[d.index];
-   pop(path.label,'<div class="items">'+path.courses.map(course=>courseRow(...coords(course.id))).join('')+'</div>','Lernpfad');
+   const path=paths[d.index];
+   const items=path.lessons ? lessonSteps(path,true) : path.courses.map(course=>courseRow(...coords(course.id))).join('');
+   pop(path.label,'<div class="items">'+items+'</div>','Lernpfad');
    break;
   }
   case 'progress':progress();break;
@@ -401,6 +402,15 @@ function coords(id){
  const m=info().findIndex(mod=>mod.courses.some(course=>course.id===id));
  return [m,info()[m].courses.findIndex(course=>course.id===id)];
 }
+function lessonSteps(path,detail=false){
+ return path.lessons.map(({id,page},i)=>{
+  const [m,c]=coords(id), course=info()[m].courses[c];
+  const p=course.pages.findIndex(item=>item.id===page);
+  const title=esc(course.pages[p].title);
+  // The LMS reports progress per course, not per lesson. Show order here.
+  return `<button ${detail?'class="row" ':''}data-do="lesson" ${row(m,c,p)} aria-label="${i+1} von ${path.lessons.length}: ${title}"><i class="station" aria-hidden="true">${i+1}</i><span>${title}${detail?'<small>'+esc(course.title)+'</small>':''}</span>${detail?icon('right'):''}</button>`;
+ }).join('');
+}
 // Rotate on a dashboard visit, never while the learner is reading.
 const quoteKey='comdigis:last-dashboard-quote';
 let previousQuote=-1;
@@ -425,13 +435,14 @@ function render(direction=0){
  points((snapshot.xp??'—')+' XP');
  for(const k of ['entry','final'])drawTest(k);
  drawList();
- el('paths').hidden=!snapshot.pathways.length;
- html('paths','<div class="cap"><h2>Lernpfade</h2></div>'+snapshot.pathways.map((path,i)=>
- '<div class="track"><button class="trackname" data-do="path" data-index="'+i+'">'+esc(path.label)+' '+icon('right')+'</button><div class="steps">'+path.courses.map(course=>{
+ paths=[...snapshot.pathways,...lessonPaths];
+ el('paths').hidden=!paths.length;
+ html('paths','<div class="cap"><h2>Lernpfade</h2></div>'+paths.map((path,i)=>
+ '<div class="track"><button class="trackname" data-do="path" data-index="'+i+'">'+esc(path.label)+' '+icon('right')+'</button><div class="steps">'+(path.lessons?lessonSteps(path):path.courses.map(course=>{
   const [m,c]=coords(course.id);
   const title=esc(course.label);
   return `<button data-do="course" ${row(m,c)} aria-label="${title}, ${percent(course.progress)}">${status(course.progress,1)}<span>${title}</span></button>`;
- }).join('')+'</div></div>').join(''));
+ }).join(''))+'</div></div>').join(''));
  el('resume')?.remove();
  const bookmark=snapshot.bookmark,course=info().flatMap(m=>m.courses).find(c=>c.id===bookmark?.scoId);
  if(course){
