@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -43,23 +43,17 @@ for (const [file, digest] of Object.entries(buildFiles)) {
     }
 }
 const index = await readFile(join(dist, 'index.html'), 'utf8');
-const root = '<html lang="de">';
-if (index.includes('data-lxp-mermaid-preview') || index.split(root).length !== 2) {
-    throw new Error('Base wrapper HTML does not match the unstaged entry point.');
+// The standard package already contains Mermaid. Preserve the verification
+// CLI for callers supplying an independently built Markledge checkout.
+if (!index.includes('<html lang="de" data-lxp-mermaid-preview>')) {
+    throw new Error('The default wrapper does not enable the reviewed Mermaid renderer.');
 }
-const stagedIndex = index.replace(root, '<html lang="de" data-lxp-mermaid-preview>');
-const hashes = { ...buildFiles, 'index.html': sha(stagedIndex) };
-for (const [file, bytes] of assets) hashes[file] = sha(bytes);
-manifest.implementationFiles = Object.fromEntries(Object.entries(hashes).sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0));
-manifest.implementationSha256 = sha(JSON.stringify(manifest.implementationFiles));
+for (const [file, bytes] of assets) {
+    if (buildFiles[file] !== sha(bytes)) throw new Error('Wrapper does not match Markledge: ' + file);
+}
 
-// Do not edit the existing build or overwrite a previous release directory.
 await mkdir(out);
 for (const name of await readdir(dist)) {
     await cp(join(dist, name), join(out, name), { recursive: true, force: false, errorOnExist: true });
 }
-await mkdir(join(out, 'mermaid-preview'));
-for (const [file, bytes] of assets) await writeFile(join(out, file), bytes, { flag: 'wx' });
-await writeFile(join(out, 'index.html'), stagedIndex);
-await writeFile(join(out, manifestName), JSON.stringify(manifest, null, 2) + '\n');
-console.log(`Staged an offline wrapper for Markledge ${pin.markledgeCommit}; capability ${manifest.implementationSha256}`);
+console.log(`Verified and copied offline wrapper for Markledge ${pin.markledgeCommit}; capability ${manifest.implementationSha256}`);

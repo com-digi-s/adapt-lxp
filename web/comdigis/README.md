@@ -44,6 +44,13 @@ Ausweichen `LXP_PREVIEW_PORT` setzen). Der Build veröffentlicht nichts.
 `release.json` nennt die Eingabe- und Ausgabedateien mit Prüfsummen.
 Nur die dort gelisteten Ausgaben gehören zur jeweiligen Version.
 
+Der Build liefert die geprüften Mermaid-Dateien einschließlich Lizenz unter
+der Versionskennung der Lernansicht mit. Beide Lernbereiche können damit auch
+ältere Basispakete verwenden. Der Player aktiviert die Darstellung nur in
+Lernkursen und nur für als Mermaid markierte Codeblöcke. Ist das Modul bereits
+im Kursfenster vorhanden, bleibt es bei dieser einen Einbindung. Weder die
+Lerninhalte noch die Selbsttests müssen dafür geändert werden.
+
 Für ältere DigComp-Lernkurse mit Hotgraphics prüft der Build die
 Dialogsteuerung. Ist sie abgeschaltet, liegt eine korrigierte Kopie von
 `scos/<Kurs-ID>/course/config.json` in der Ausgabe. Sie gehört zusammen mit

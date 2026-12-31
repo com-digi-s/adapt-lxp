@@ -7,11 +7,11 @@
   "learningLinks": 1,
   "presentationCompatibility": 1,
   "implementationFiles": {
-    "css/course-tables.css": "618aeffed2d66a8cb708fe2afc43d2bd4682c4831496799fc2fb9529ff241669",
+    "css/course-tables.css": "f89bc68e07dd93351d415fa23533de09865a54647be162c53a98777f2ef0d501",
     "css/multi-framework.css": "260c463c05186b78415c60412d9027e73444f56da2130631817950c9027fe713",
-    "index.html": "d9fbc19a6d78ab3a9d6e7bd9c64a431fca15728a085b75d2912b218038da21fe",
+    "index.html": "222bf9760eeb903c5c2d44bd768f29bc1445e21b399f4e11b9b607fe5e2eed61",
     "js/corePersistence.js": "01e0d01b5a533973b57c1a9d8f642f5e51b33e2c22543d31a85d9f3c974078ce",
-    "js/course-mermaid.js": "181478d7126b085727c944d135d984c75c31e0986153c09f623cf14d2e667c9f",
+    "js/course-mermaid.js": "c4a45eaa80a0d380c29af9582d5b619a39506daa6ac6835b9c3e3b174543befa",
     "js/coursePresentation.js": "e00183e1d9f615838e141c235ca2ff3dcebe55e02ad113b0659a583201bd0640",
     "js/courseProgress.js": "c213b73941cdfb464bd41b95a393269d23eb003d0d5b56406a331a445c9b8d91",
     "js/multiAssessment.js": "cf41c9a5b03032b0f295c129647c71c296b81c2f7d2095f672ad5d012e0dcf63",
@@ -22,9 +22,14 @@
     "js/multiGlossary.js": "fa4688b1f92152880728af3b55705b4849de0d7c9253fc54abdcc8b81dfe0176",
     "js/multiReport.js": "6c9693109db995b2bee0e3aae36c2068872c5f6b80b6780c26aff056643a1977",
     "js/multiState.js": "aab4e57a6118762e01ea71df1ec8856fb09117d41ad458377381755a3e2aed3b",
+    "mermaid-preview/LICENSE": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80",
+    "mermaid-preview/frame.html": "1accc0926f4ab47e01683d0c9b17f1fba45255253e84ada6940a7ee2084bc145",
+    "mermaid-preview/mermaid.min.js": "9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820",
+    "mermaid-preview/projection.js": "df948452c418da4d30b08a63912be82de8aba9ed8caef9c9eaa58d0e9db4400f",
+    "mermaid-preview/render.js": "1654058284543bc116750bce86682c28619f4695250238ab48a2781b8f0c1b83",
     "views/dashboard/css/bootstrap.min.css": "7633b7c0c97d19e682feee8afa2738523fcb2a14544a550572caeecd2eefe66b",
     "views/dashboard/css/dashboard.css": "32411ebe2f23cba1354b15380f6a4c09a8bc468d7bc6c8085811faed0b078a98",
     "views/dashboard/css/font-awesome.css": "659dceb233e6e352b3a088498fa6e1f8c3cd2e44cda18e0126aefb965e17f8c7"
   },
-  "implementationSha256": "58b419ad192c56160e0aa3289602d753ead3a65510360a8016c7a2269c27372e"
+  "implementationSha256": "8133a3df253a4cfca5dfc76757409aa212d3335eeed3e74d9b5a641058572aff"
 }

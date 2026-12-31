@@ -69,15 +69,21 @@ for (const root of ['../js', '../dist/js']) {
     });
 }
 
-test('table styles apply to opted-in lesson tables and release assets are byte-bound', async () => {
+test('lesson content tables share a style across course families and both delivery formats', async () => {
     const read = path => readFile(new URL(path, import.meta.url), 'utf8');
     const css = await read('../css/course-tables.css');
-    const selectors = [...css.replace(/\/\*[\s\S]*?\*\//gu, '').matchAll(/(?:^|\})\s*([^{}]+)\{/gu)];
-    assert.ok(selectors.length > 0 && selectors.every(entry => entry[1].trim().startsWith('.page.markledge-reading-layout figure.table')));
+    const build = await read('../web/comdigis/build.mjs');
+    assert.match(build, /new URL\('\.\.\/\.\.\/css\/course-tables\.css', import\.meta\.url\)/u);
+    assert.match(build, /files\.set\('lesson\.css', Buffer\.concat\([^\n]*courseTables/u);
+    assert.doesNotMatch(css, /markledge-reading-layout/u);
+    assert.match(css, /\.page :is\(figure\.table,[^)]*\.component__body[^)]*\.accordion-item__body[^)]*\.narrative__content-body/u);
+    assert.match(css, /table:not\(\[role="presentation"\], \[role="none"\], \[role="grid"\]\)/u);
+    assert.match(css, /\.page figure\.table > table[^{]+\{[^}]*min-inline-size:\s*12ch/u);
     assert.match(css, /min-inline-size:\s*12ch/u);
     assert.match(css, /hyphens:\s*none/u);
     assert.match(css, /overflow-wrap:\s*normal/u);
-    assert.match(css, /thead th\s*\{[^}]*background-color:/u);
+    assert.match(css, /thead > tr > :is\(th, td\)\s*\{[^}]*background-color: #eaf1ec/u);
+    assert.match(css, /tbody > tr:nth-child\(even\)[^{]*\{[^}]*background-color: #f5f8f6/u);
     assert.doesNotMatch(css, /overflow(?:-x)?:|display:\s*block/u, 'Adapt owns its scroll and table semantics');
     const cap = JSON.parse(await read('../dist/adapt-multi-framework-capabilities.json'));
     for (const name of ['css/course-tables.css', 'js/coursePresentation.js']) {

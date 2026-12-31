@@ -2,6 +2,7 @@ import {courseCards} from './course-cards.mjs';
 import {lessonPaths} from './lesson-paths.mjs';
 import {hotgraphicConfigs} from './hotgraphics.mjs';
 import {compile,entry} from './fast.mjs';
+import {mermaidAssets} from '../../scripts/mermaid-assets.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -20,6 +21,13 @@ files.delete('domains.css');
 // Shared by both Adapt exports, delivered in the existing versioned skin.
 files.set('lesson.css',Buffer.concat([files.get('lesson.css'),Buffer.from('\n'),files.get('reading.css')]));
 files.delete('reading.css');
+// Existing web exports may predate Mermaid. Keep one versioned copy for
+// both frameworks, preserving module-relative URLs inside the renderer.
+files.set('js/course-mermaid.js',fs.readFileSync(new URL('../../js/course-mermaid.js', import.meta.url)));
+for(const [name,bytes] of await mermaidAssets())files.set(name,bytes);
+// Use the very same table rules as packaged courses, including in the skin hash.
+const courseTables = fs.readFileSync(new URL('../../css/course-tables.css', import.meta.url));
+files.set('lesson.css', Buffer.concat([files.get('lesson.css'), Buffer.from('\n'), courseTables]));
 // A DigComp section already names its domain. Style it without repeating the label.
 for (const mod of catalog.digcomp) for (const course of mod.courses) {
   for (const menu of course.menus) {
@@ -65,7 +73,11 @@ compile({files, base, inputs, sha, catalog, markledge:process.argv[4]||'.', asse
 const version = 'lernansicht-'+sha(read('fast.mjs')+'|'+startup+'|'+[...files].map(([n,b])=>n+sha(b)).join('|')).slice(0,14);
 const out=path.join(output,version);
 fs.mkdirSync(out,{recursive:true});
-for(const [n,b] of files)fs.writeFileSync(path.join(out,n),b);
+for(const [name,bytes] of files){
+ const target=path.join(out,name);
+ fs.mkdirSync(path.dirname(target),{recursive:true});
+ fs.writeFileSync(target,bytes);
+}
 for(const prefix of ['','ailit/']){
  const file=prefix+'index.html', current=read(path.join(base,file));
  fs.mkdirSync(path.join(output,prefix),{recursive:true});

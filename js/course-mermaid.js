@@ -6,7 +6,7 @@ function start() {
     mountMermaidProjection({
         window, document, root: document.body,
         frameUrl: new URL('../mermaid-preview/frame.html', import.meta.url),
-        selector: '.page.markledge-reading-layout pre > code.language-mermaid',
+        selector: '.page pre > code.language-mermaid',
         shouldRender: code => code.getClientRects().length > 0,
         watchVisibility: true,
         labels: {

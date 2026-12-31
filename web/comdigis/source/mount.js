@@ -2,6 +2,7 @@ import { markProse } from './reading.js';
 import { followSections } from './mobile-sections.js';
 import { attachTestSlider } from './test-slider.js';
 import { createView } from './view.js';
+import { installCourseMermaidModule } from '../../../js/coursePresentation.js';
 
 export async function connect(Base, contract, dashboard, assets) {
     const base = new URL('.', import.meta.url);
@@ -220,9 +221,10 @@ export async function connect(Base, contract, dashboard, assets) {
         }
         bindChild(frame, context) {
             super.bindChild(frame, context);
-            if(this.home && context===this.activeContext && frame===this.SCO_FRAME){
+            if(!this.closed && this.home && context===this.activeContext && frame===this.SCO_FRAME && frame.isConnected!==false){
                 const doc=frame.contentDocument;
                 if(!doc?.documentElement)return;
+                if(context.role==='learning')installCourseMermaidModule(frame.contentWindow,base,true);
                 doc.documentElement.dataset.lxpFramework=framework;
                 if(context.assessmentId)doc.documentElement.dataset.lxpAssessment='true';
                 skin(doc,'lesson.css');

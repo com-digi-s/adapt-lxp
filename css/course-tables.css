@@ -1,34 +1,49 @@
-/* Only Adapt lessons that opt into the reading layout use these rules.
-   Adapt still owns the table's scroll region and its keyboard behavior. */
-.page.markledge-reading-layout figure.table > table {
-  max-inline-size: none;
+/* Shared by the packaged player and the web lesson skin. Limit this to
+   reading content: do not restyle layout tables or assessment controls. */
+.page :is(figure.table, .page__body, .article__body, .block__body,
+          .component__body, .accordion-item__body, .narrative__content-body,
+          .markledge-resources__panel) table:not([role="presentation"], [role="none"], [role="grid"]) {
+  inline-size: 100%;
+  max-inline-size: 100%;
   border-collapse: collapse;
+
+  & > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+    padding-block: .45em;
+    padding-inline: clamp(.55em, 1vi, .8em);
+    border: 0;
+    border-block-end: .0625rem solid #d5ded8;
+    text-align: start;
+    vertical-align: top;
+    line-height: 1.45;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  & > thead > tr > :is(th, td) {
+    background-color: #eaf1ec;
+    color: #233a2e;
+    border-block-end-color: #b6c7ba;
+  }
+
+  & > tbody > tr:nth-child(even) > :is(th, td) {
+    background-color: #f5f8f6;
+  }
+
+  & :is(a, code) {
+    overflow-wrap: anywhere;
+  }
 }
 
-.page.markledge-reading-layout figure.table :is(th, td) {
-  min-inline-size: 12ch;
-  padding-block: .45em;
-  padding-inline: clamp(.55em, 1vi, .8em);
-  border-block-end: .0625rem solid #d5ded8;
-  text-align: start;
-  vertical-align: top;
-  line-height: 1.45;
-  white-space: normal;
-  overflow-wrap: normal;
-  word-break: normal;
-  hyphens: none;
-}
+/* Only Adapt's scrollable figures may grow beyond the text column. Older
+   native-reading.css versions force these cells to shrink with !important. */
+.page figure.table > table:not([role="presentation"], [role="none"], [role="grid"]) {
+  max-inline-size: none !important;
 
-.page.markledge-reading-layout figure.table :is(a, code) {
-  overflow-wrap: anywhere;
-}
-
-.page.markledge-reading-layout figure.table > table > thead th {
-  background-color: #eaf1ec;
-  color: #233a2e;
-  border-block-end-color: #b6c7ba;
-}
-
-.page.markledge-reading-layout figure.table > table > tbody tr:nth-child(even) > :is(th, td) {
-  background-color: #f5f8f6;
+  & > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+    min-inline-size: 12ch !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
 }
