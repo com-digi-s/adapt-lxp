@@ -141,4 +141,34 @@
     & .page .markledge-paragraph__widget {margin-block-start:.7rem;}
     & .markledge-section-tabs:has(.markledge-section-tab) {display:flex!important;overflow-x:auto;align-items:center}
   }
+  @media screen {
+    &.reading-snap[data-markledge-course-mode="continuous"] {
+      /* Adapt's scrolling plugin makes body, not the window, the scrollport. */
+      &:not(.adapt-scrolling), &.adapt-scrolling body {
+        scroll-snap-type:y mandatory;
+        scroll-padding-top:var(--markledge-course-nav-height);
+      }
+      & .page [data-markledge-current] {
+        box-sizing:border-box;
+        min-height:calc(100dvh - var(--markledge-course-nav-height));
+        margin-block:0!important;
+        scroll-margin-block:0;
+        scroll-snap-align:start;
+        scroll-snap-stop:always;
+        opacity:var(--reading-opacity,1);
+      }
+      & .page [data-markledge-current].reading-outside {visibility:hidden}
+      & .page :is(.article__title-inner,.block__title-inner) {scroll-margin-top:0}
+      & .page[data-markledge-section-unit="block"] .block[data-markledge-current] {padding-block:1rem}
+      & .markledge-section-tabs {scrollbar-width:none;display:flex!important;overflow-x:auto;}
+      & .markledge-section-tabs::-webkit-scrollbar {display:none}
+      & .markledge-section-nav[data-position] {
+        display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+        &::after {
+          content:attr(data-position); padding-inline:.65rem; font-size:.86rem;
+          color:#465d53; font-variant-numeric:tabular-nums; white-space:nowrap;
+        }
+      }
+    }
+  }
 }

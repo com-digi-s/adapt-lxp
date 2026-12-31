@@ -1,4 +1,5 @@
 import { markProse } from './reading.js';
+import { followSections } from './mobile-sections.js';
 import { attachTestSlider } from './test-slider.js';
 import { createView } from './view.js';
 
@@ -37,6 +38,7 @@ export async function connect(Base, contract, dashboard, assets) {
     function attachDomains(Adapt, doc, course) {
         if (!course || decorated.has(Adapt)) return;
         decorated.add(Adapt);
+        followSections(Adapt, doc);
         Adapt.on('pageView:ready', view => markProse(view?.el || doc));
         markProse(doc);
         const pages = new Map(course.pages.map(page => [page.id, page]));
